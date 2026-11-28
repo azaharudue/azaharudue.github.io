@@ -1,3 +1,5 @@
+import portrait from '@/assets/portrait.jpg'
+
 type HeaderProps = {
   name: string
   role: string
@@ -27,9 +29,11 @@ export function SiteHeader({ name, role, company }: HeaderProps) {
     <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <a href="#top" className="flex items-center gap-3 rounded-sm">
-          <span aria-hidden="true" className="grid h-9 w-9 place-items-center rounded-lg border border-violet/40 bg-panel font-display text-sm font-bold text-lilac">
-            AH
-          </span>
+          <img
+            src={portrait}
+            alt=""
+            className="h-9 w-9 rounded-lg border border-violet/40 object-cover"
+          />
           <span className="text-sm font-semibold tracking-tight">{name}</span>
           <span className="hidden text-xs text-muted lg:inline">{role} · {company}</span>
         </a>

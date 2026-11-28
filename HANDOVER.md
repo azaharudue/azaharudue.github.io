@@ -3,7 +3,13 @@
 Date: 2026-11-28 · CWD: `D:\projects\portfolio` · Live: https://azaharudue.github.io/portfolio/
 
 ## Status
-The approved redesign is implemented locally and verified; deployment push/verification is the last step.
+The approved redesign is implemented locally and verified. A follow-up adds the user's portrait
+(`src/assets/portrait.jpg`, optimized from their supplied high-resolution photo) to the hero and nav.
+
+### Portrait follow-up verification
+- Test added and confirmed RED before implementation; `npm test -- --run` now 4 passed.
+- `npm run build` emits `portfolio/assets/portrait-DeaLTAi1.jpg` (57.8 kB); lint clean; Lighthouse 1.0/1.0/1.0.
+- Playwright 1440x900 and 390x844: no horizontal overflow; both images load (640px natural width).
 Design spec: `docs/superpowers/specs/2026-11-28-portfolio-visual-overhaul-design.md` (explicitly APPROVED).
 Domain vocabulary: `GLOSSARY.md`.
 

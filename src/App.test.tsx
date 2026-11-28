@@ -23,6 +23,11 @@ describe('Portfolio', () => {
     }
   })
 
+  it('shows the portrait with a descriptive alt text', () => {
+    render(<App />)
+    expect(screen.getByRole('img', { name: /portrait of azahar hossain/i })).toBeInTheDocument()
+  })
+
   it('renders verified public content and no old placeholders', () => {
     render(<App />)
     expect(screen.getAllByText(/Azahar Hossain/i).length).toBeGreaterThan(0)

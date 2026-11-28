@@ -1,4 +1,5 @@
 import type { HeroContent } from '@/data/content'
+import portrait from '@/assets/portrait.jpg'
 
 const pipelineSteps = ['ingest.doc', 'extract.fields', 'api.response']
 
@@ -41,10 +42,16 @@ export function Hero({ content }: { content: HeroContent }) {
       <div aria-hidden="true" className="grid-backdrop pointer-events-none absolute inset-0" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:pb-28 lg:pt-28">
         <div className="reveal">
-          <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[.2em] text-lilac">
-            <span aria-hidden="true" className="h-px w-8 bg-violet" />
-            {content.eyebrow}
-          </p>
+          <div className="mb-6 flex items-center gap-4">
+            <img
+              src={portrait}
+              alt={`Portrait of ${content.name}`}
+              className="h-16 w-16 shrink-0 rounded-2xl border border-violet/50 object-cover shadow-glow sm:h-20 sm:w-20"
+            />
+            <p className="font-mono text-[11px] uppercase tracking-[.2em] text-lilac">
+              {content.eyebrow}
+            </p>
+          </div>
           <h1 className="font-display text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             {content.name}
           </h1>
