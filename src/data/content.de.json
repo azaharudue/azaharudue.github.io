@@ -127,7 +127,7 @@
   ],
   "skills": [
     {
-      "title": "Sprachen",
+      "title": "Programmiersprachen",
       "items": ["Python", "TypeScript", "Java", "JavaScript"]
     },
     {
@@ -141,6 +141,10 @@
     {
       "title": "KI & Methoden",
       "items": ["LLM-Anwendungen", "Prompt-Engineering", "TDD", "JUnit", "Pair Programming"]
+    },
+    {
+      "title": "Sprachkenntnisse",
+      "items": ["Deutsch (Berufssicher)", "Englisch (Berufssicher)", "Bengali (Muttersprache oder zweisprachig)"]
     }
   ],
   "contact": {

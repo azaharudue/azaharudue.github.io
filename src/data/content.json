@@ -127,7 +127,7 @@
   ],
   "skills": [
     {
-      "title": "Languages",
+      "title": "Programming languages",
       "items": ["Python", "TypeScript", "Java", "JavaScript"]
     },
     {
@@ -141,6 +141,10 @@
     {
       "title": "AI & practices",
       "items": ["LLM applications", "Prompt engineering", "TDD", "JUnit", "Pair programming"]
+    },
+    {
+      "title": "Spoken languages",
+      "items": ["German (Professional working)", "English (Professional working)", "Bengali (Native or bilingual)"]
     }
   ],
   "contact": {

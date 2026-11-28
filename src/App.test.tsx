@@ -17,6 +17,12 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('shows spoken language proficiencies', () => {
+    render(<App />)
+    expect(screen.getByText(/spoken languages/i)).toBeInTheDocument()
+    expect(screen.getByText(/Bengali \(Native or bilingual\)/i)).toBeInTheDocument()
+  })
+
   it('shows a data-use restriction in the footer', () => {
     render(<App />)
     expect(screen.getByText(/misuse/i)).toBeInTheDocument()
