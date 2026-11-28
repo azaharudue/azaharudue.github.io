@@ -1,56 +1,103 @@
 {
   "hero": {
-    "title": "Full-Stack AI Engineer",
-    "subtitle": "Building intelligent full-stack applications with modern web technologies and AI integration.",
-    "avatar": "/favicon.svg"
+    "name": "Azahar Hossain",
+    "role": "Software Engineer",
+    "company": "IBM CIC DE",
+    "location": "Germany",
+    "eyebrow": "AI & GENERATIVE AI · LLM APPLICATIONS",
+    "tagline": "I build systems that turn messy documents and speech into something a machine can actually use.",
+    "primaryCta": "View experience",
+    "secondaryCta": "Get in touch"
+  },
+  "about": {
+    "title": "About",
+    "paragraphs": [
+      "Software engineer working across Python, FastAPI and TypeScript, with a focus on AI and generative AI applications in production.",
+      "At IBM CIC DE I work on document intelligence, workflow automation, anonymisation and speech processing. I care about the unglamorous parts: clean APIs, reliable data, and interfaces people can actually use."
+    ],
+    "focus": [
+      "Document intelligence",
+      "Workflow automation",
+      "Speech processing",
+      "LLM applications",
+      "REST APIs"
+    ]
   },
   "experience": [
     {
-      "title": "Senior Full-Stack Engineer",
-      "subtitle": "Current Role",
-      "description": "Building AI-enhanced full-scale platforms with modern React ecosystems.",
-      "tags": ["Node.js", "TypeScript", "LLMs", "Microservices"]
+      "role": "Software Developer",
+      "company": "IBM",
+      "period": "Mar 2023 — Present",
+      "location": "Magdeburg, Germany",
+      "description": "Working on document intelligence, workflow automation, anonymisation and speech processing. Building REST APIs and React/Next.js interfaces with Python and FastAPI, including prompt engineering for LLM-backed features.",
+      "tags": ["Python", "FastAPI", "TypeScript", "React", "Next.js", "Prompt engineering"]
     },
     {
-      "title": "AI Research Engineer",
-      "subtitle": "Previous Role",
-      "description": "Developed AI-powered features and prototypes for internal tools.",
-      "tags": ["Python", "FastAPI", "RAG", "Vector Search"]
+      "role": "Software Developer",
+      "company": "Deloma (Develop Local Market)",
+      "period": "Jun 2021 — Feb 2023",
+      "location": "Krefeld, Germany",
+      "description": "Developed Java EE applications with JSF, Hibernate and MySQL, including SEPA-XML processing with JAXB. Practised TDD with JUnit and pair programming; thesis work covered OR-Tools and JSprit.",
+      "tags": ["Java EE", "JSF", "Hibernate", "MySQL", "JUnit", "OR-Tools"]
     },
     {
-      "title": "Computer Science Masters",
-      "subtitle": "Education",
-      "description": "Specializing in Machine Learning and Distributed Systems.",
-      "tags": ["Graduate", "XYZ University", "Thesis: Scalable Recommendation Systems"]
+      "role": "Back End Developer",
+      "company": "Ampada GmbH",
+      "period": "Nov 2020 — Jan 2021",
+      "location": "Germany",
+      "description": "Built back-end services with Java and Spring Boot alongside Angular front ends and MongoDB persistence. Worked in an agile Jira/Bitbucket/Jenkins workflow and mentored two interns.",
+      "tags": ["Java", "Spring Boot", "Angular", "MongoDB", "Jenkins"]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Bachelor's degree, Computer Engineering",
+      "school": "Universität Duisburg-Essen",
+      "period": ""
     }
   ],
   "projects": [
     {
-      "title": "Portfolio Website",
-      "description": "React + Vite + TypeScript + shadcn/ui portfolio with static export",
-      "tags": ["React", "Vite", "TypeScript", "Tailwind"],
-      "href": "#"
+      "title": "Document intelligence",
+      "description": "Turning unstructured documents into structured, machine-readable data with Python services and review interfaces.",
+      "tags": ["Python", "FastAPI", "React"]
     },
     {
-      "title": "AI-Powered Code Review",
-      "description": "LLM-integrated code analysis tool with automated feedback",
-      "tags": ["Python", "OpenAI", "FastAPI"],
-      "href": "#"
+      "title": "Workflow automation",
+      "description": "Connecting extraction, validation and downstream systems through dependable REST APIs.",
+      "tags": ["TypeScript", "REST", "Automation"]
     },
     {
-      "title": "Chat Assistant",
-      "description": "React + TypeScript chat interface with streaming responses",
-      "tags": ["React", "TypeScript", "WebSockets"],
-      "href": "#"
+      "title": "Speech processing",
+      "description": "Transcription and post-processing pipelines that make spoken content searchable and reusable.",
+      "tags": ["Python", "Speech", "Pipelines"]
+    }
+  ],
+  "skills": [
+    {
+      "title": "Languages",
+      "items": ["Python", "TypeScript", "Java", "JavaScript"]
+    },
+    {
+      "title": "Backend & data",
+      "items": ["FastAPI", "Spring Boot", "REST APIs", "Hibernate", "MongoDB", "MySQL"]
+    },
+    {
+      "title": "Frontend",
+      "items": ["React", "Next.js", "Angular"]
+    },
+    {
+      "title": "AI & practices",
+      "items": ["LLM applications", "Prompt engineering", "TDD", "JUnit", "Pair programming"]
     }
   ],
   "contact": {
     "title": "Contact",
+    "description": "Interested in AI engineering, document intelligence, or clean API design? Let's talk.",
     "socialLinks": {
       "github": "azaharudue",
-      "linkedin": "azaharudue",
-      "twitter": "azaharudue"
+      "linkedin": "azaharudue"
     },
-    "footer": "Built with React + Vite + TypeScript + shadcn/ui"
+    "footer": "Built with React, Vite and TypeScript · Public information only"
   }
 }
