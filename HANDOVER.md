@@ -2,12 +2,27 @@
 
 Date: 2026-11-28 · CWD: `D:\projects\portfolio` · Next owner: continue from "Root cause" below.
 
-## Status (2026-11-28, fix applied — verification pending)
+## Status (2026-11-28) — DEPLOYED AND VERIFIED
 Decision: **keep Pages on `main:/` and publish the build at `main:/portfolio/`**.
-Applied: restored `index.html`, set Vite `base=/portfolio/` + `outDir=portfolio`,
-bundled `src/data/content.json` via static import (removed broken `/data/content.json` fetch),
-added root `.nojekyll`. Tests: 2 passed. Build: `portfolio/index.html` with `<div id="root">`
-and `/portfolio/assets/…`. **Live URL verification is the remaining step.**
+Live: https://azaharudue.github.io/portfolio/ → HTTP **200**, React app (`<div id="root">`),
+all assets 200. Commit `ecbc219` pushed to `main` (fast-forward, no force).
+
+### Verification evidence
+| Command | Result |
+|---|---|
+| `npm test -- --run` | 2 passed (1 file), exit 0 |
+| `npm run build` | `portfolio/index.html`, CSS, JS, hero image; exit 0 |
+| `curl -s -o /dev/null -w '%{http_code}' https://azaharudue.github.io/portfolio/` | `200` |
+| `curl -s …/portfolio/ \| grep 'id="root"'` | matched; asset URLs `/portfolio/assets/…` |
+| JS/CSS/favicon/hero URLs | all `200` |
+| `curl …/portfolio/assets/index-DjNWmDI5.js \| grep 'Full-Stack AI Engineer'` | matched (content bundled) |
+| `gh api …/pages --jq '{source,status,build_type}'` | `{"source":{"branch":"main","path":"/"},"status":"built","build_type":"legacy"}` |
+
+### Known minor issue
+`https://azaharudue.github.io/` serves the raw Vite source `index.html` (script `/src/main.tsx`
+is not executable in a browser). The requested URL `/portfolio/` is correct and functional.
+Optional cleanup: move the Vite template to `src/index.html`, set `build.rollupOptions.input`
+accordingly, and replace root `index.html` with a redirect to `/portfolio/`.
 
 ## Verified facts (evidence included)
 
