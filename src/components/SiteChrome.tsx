@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import portrait from '@/assets/portrait.jpg'
 import type { Locale } from '@/data/content'
 
 type Theme = 'light' | 'dark'
@@ -95,7 +94,7 @@ export function SiteHeader({
     <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
       <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
         <a href="#top" className="flex items-center gap-3 rounded-sm">
-          <img src={portrait} alt="" className="h-9 w-9 rounded-lg border border-violet/40 object-cover" />
+          <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-lg" />
           <span className="text-sm font-semibold tracking-tight">{name}</span>
           <span className="hidden text-xs text-muted lg:inline">{role} · {company}</span>
         </a>

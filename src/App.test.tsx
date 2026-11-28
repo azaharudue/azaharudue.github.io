@@ -89,6 +89,12 @@ describe('Portfolio', () => {
     expect(document.documentElement.dataset.theme).toBe('light')
   })
 
+  it('shows the brand mark in the header and keeps the portrait in the hero', () => {
+    const { container } = render(<App />)
+    expect(container.querySelector('header img[src="/favicon.svg"]')).not.toBeNull()
+    expect(screen.getByRole('img', { name: /portrait of azahar hossain/i })).toBeInTheDocument()
+  })
+
   it('shows the portrait with a descriptive alt text', () => {
     render(<App />)
     expect(screen.getByRole('img', { name: /portrait of azahar hossain/i })).toBeInTheDocument()
