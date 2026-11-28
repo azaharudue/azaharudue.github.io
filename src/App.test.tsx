@@ -17,6 +17,15 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('shows verified certifications with links', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Certifications' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /verify microsoft certified: azure fundamentals/i }))
+      .toHaveAttribute('href', expect.stringContaining('learn.microsoft.com'))
+    expect(screen.getByRole('link', { name: /verify claude code in action/i }))
+      .toHaveAttribute('href', expect.stringContaining('verify.skilljar.com'))
+  })
+
   it('uses the Engineering Highlights heading', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Engineering Highlights' })).toBeInTheDocument()

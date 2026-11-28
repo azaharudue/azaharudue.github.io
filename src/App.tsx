@@ -4,7 +4,7 @@ import { filterPublicContent, isAdminRoute } from '@/lib/admin'
 import { AdminPanel } from '@/components/AdminPanel'
 import { SkipLink, SiteHeader, SiteFooter } from '@/components/SiteChrome'
 import { Hero } from '@/components/Hero'
-import { About, Experience, Education, Projects, Skills, Contact } from '@/components/Sections'
+import { About, Experience, Education, Certifications, Projects, Skills, Contact } from '@/components/Sections'
 
 const LANGUAGE_KEY = 'portfolio_language'
 
@@ -63,6 +63,7 @@ export default function App() {
         {content.about.title && <About content={content.about} labels={labels} />}
         {content.experience.length > 0 && <Experience items={content.experience} labels={labels} />}
         {content.education.length > 0 && <Education items={content.education} labels={labels} />}
+        {content.certifications.length > 0 && <Certifications items={content.certifications} labels={labels} />}
         {content.projects.length > 0 && <Projects items={content.projects} labels={labels} />}
         {content.skills.length > 0 && <Skills groups={content.skills} labels={labels} />}
         {content.contact.title && <Contact content={content.contact} labels={labels} />}

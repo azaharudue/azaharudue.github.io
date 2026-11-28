@@ -44,6 +44,7 @@ export function filterPublicContent(content: PortfolioContent): PortfolioContent
       : { ...content.about, title: '', paragraphs: [], focus: [] },
     experience: content.experience.filter(isPublic),
     education: content.education.filter(isPublic),
+    certifications: content.certifications.filter(isPublic),
     projects: content.projects.filter(isPublic),
     skills: content.skills.filter(isPublic),
     contact: isPublic(content.contact)

@@ -23,6 +23,9 @@ export type Labels = {
   experienceEyebrow: string
   educationTitle: string
   educationEyebrow: string
+  certificationsTitle: string
+  certificationsEyebrow: string
+  verifyLabel: string
   projectsTitle: string
   projectsEyebrow: string
   skillsTitle: string
@@ -46,6 +49,14 @@ export type Labels = {
   skipLink: string
   darkThemeLabel: string
   lightThemeLabel: string
+}
+
+export type Certification = {
+  audience?: Audience
+  title: string
+  issuer: string
+  icon: 'microsoft' | 'anthropic' | 'credly' | 'award'
+  url: string
 }
 
 export type Capability = {
@@ -108,6 +119,7 @@ export type PortfolioContent = {
   about: AboutContent
   experience: ExperienceItem[]
   education: EducationItem[]
+  certifications: Certification[]
   projects: ProjectItem[]
   skills: SkillGroup[]
   contact: ContactContent
@@ -142,6 +154,7 @@ export function usePortfolioContent(locale: Locale): PortfolioContent {
     about: override?.about ?? base.about,
     experience: override?.experience ?? base.experience,
     education: override?.education ?? base.education,
+    certifications: override?.certifications ?? base.certifications,
     projects: override?.projects ?? base.projects,
     skills: override?.skills ?? base.skills,
     contact: override?.contact ?? base.contact,

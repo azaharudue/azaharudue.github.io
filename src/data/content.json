@@ -9,6 +9,32 @@
     "primaryCta": "View experience",
     "secondaryCta": "Get in touch"
   },
+  "certifications": [
+    {
+      "title": "Microsoft Certified: Azure Fundamentals",
+      "issuer": "Microsoft",
+      "icon": "microsoft",
+      "url": "https://learn.microsoft.com/en-us/users/azaharhossain-4327/credentials/14848e9fad24f5ac"
+    },
+    {
+      "title": "IBM Generative & Agentic AI Foundation",
+      "issuer": "IBM",
+      "icon": "award",
+      "url": "https://www.credly.com/badges/186dd638-8ed9-47cd-a9f6-25cedc62a79e/"
+    },
+    {
+      "title": "Claude Code in Action",
+      "issuer": "Anthropic",
+      "icon": "anthropic",
+      "url": "https://verify.skilljar.com/c/4acswks7wsbw"
+    },
+    {
+      "title": "Trustworthy AI and AI Ethics",
+      "issuer": "",
+      "icon": "credly",
+      "url": "https://www.credly.com/badges/6bef4fc4-c5fd-4942-b794-4ff727d408de"
+    }
+  ],
   "capabilities": [
     {
       "title": "Agentic product delivery",
@@ -38,6 +64,9 @@
     "experienceEyebrow": "TRACK RECORD",
     "educationTitle": "Education",
     "educationEyebrow": "FOUNDATION",
+    "certificationsTitle": "Certifications",
+    "certificationsEyebrow": "CREDENTIALS",
+    "verifyLabel": "Verify",
     "projectsTitle": "Engineering Highlights",
     "projectsEyebrow": "DELIVERY",
     "skillsTitle": "Skills",

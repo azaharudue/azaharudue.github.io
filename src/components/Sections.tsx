@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
-import { Mail } from 'lucide-react'
-import { FaLinkedinIn } from 'react-icons/fa'
-import { SiGithub } from 'react-icons/si'
+import { Award, Mail } from 'lucide-react'
+import { FaLinkedinIn, FaMicrosoft } from 'react-icons/fa'
+import { SiAnthropic, SiCredly, SiGithub } from 'react-icons/si'
 import { getTechIcon } from '@/lib/techIcons'
 import type {
   AboutContent,
+  Certification,
   ContactContent,
   EducationItem,
   ExperienceItem,
@@ -93,6 +94,45 @@ export function Education({ items, labels }: { items: EducationItem[]; labels: L
             <p className="mt-1 font-mono text-xs text-lilac">{item.school}{item.period ? ` · ${item.period}` : ''}</p>
           </div>
         ))}
+      </div>
+    </Section>
+  )
+}
+
+const certificationIcons = {
+  microsoft: FaMicrosoft,
+  anthropic: SiAnthropic,
+  credly: SiCredly,
+  award: Award,
+}
+
+export function Certifications({ items, labels }: { items: Certification[]; labels: Labels }) {
+  return (
+    <Section id="certifications" eyebrow={labels.certificationsEyebrow} title={labels.certificationsTitle}>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {items.map((item) => {
+          const Icon = certificationIcons[item.icon] ?? Award
+          return (
+            <article key={item.url} className="flex items-start gap-4 rounded-xl border border-line bg-panel/60 p-6">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line bg-panel text-violet">
+                <Icon aria-hidden={true} size={20} />
+              </span>
+              <div>
+                <h3 className="font-display text-base font-semibold">{item.title}</h3>
+                {item.issuer && <p className="mt-1 font-mono text-[11px] text-muted">{item.issuer}</p>}
+                <a
+                  aria-label={`${labels.verifyLabel} ${item.title}`}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex items-center gap-1 font-mono text-[11px] text-lilac underline hover:text-violet"
+                >
+                  {labels.verifyLabel} ↗
+                </a>
+              </div>
+            </article>
+          )
+        })}
       </div>
     </Section>
   )
