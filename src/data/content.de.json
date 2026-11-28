@@ -112,7 +112,14 @@
       "period": "März 2023 – heute",
       "location": "Magdeburg, Deutschland",
       "description": "Umsetzung von Funktionen für Dokumentenanalyse und Workflow-Automatisierung im Enterprise-Umfeld, einschließlich Anonymisierung und Sprachverarbeitung. Entwicklung von REST-APIs mit Python und FastAPI sowie React-/Next.js-Oberflächen und Einsatz von Prompt-Engineering für LLM-gestützte Funktionen.",
-      "tags": ["Python", "FastAPI", "TypeScript", "React", "Next.js", "Prompt-Engineering"]
+      "tags": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Prompt-Engineering"
+      ]
     },
     {
       "role": "Werkstudent · Softwareentwickler",
@@ -120,7 +127,14 @@
       "period": "Juni 2021 – Februar 2023",
       "location": "Krefeld, Deutschland",
       "description": "Entwicklung von Java-EE-Funktionen mit JSF, Hibernate und MySQL, einschließlich SEPA-XML-Verarbeitung mit JAXB. Sicherung der Qualität durch TDD mit JUnit und Pair Programming; Abschlussarbeit zu OR-Tools und JSprit für Routenoptimierung.",
-      "tags": ["Java", "JSF", "Hibernate", "MySQL", "JUnit", "OR-Tools"]
+      "tags": [
+        "Java",
+        "JSF",
+        "Hibernate",
+        "MySQL",
+        "JUnit",
+        "OR-Tools"
+      ]
     },
     {
       "role": "Praktikant · Back-End-Entwickler",
@@ -128,7 +142,13 @@
       "period": "November 2020 – Januar 2021",
       "location": "Deutschland",
       "description": "Implementierung von Java-/Spring-Boot-Back-End-Diensten für Angular-Oberflächen mit MongoDB-Persistenz in einem agilen Jira-, Bitbucket- und Jenkins-Workflow. Betreuung von zwei Praktikanten.",
-      "tags": ["Java", "Spring Boot", "Angular", "MongoDB", "Jenkins"]
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "MongoDB",
+        "Jenkins"
+      ]
     }
   ],
   "education": [
@@ -142,39 +162,81 @@
     {
       "title": "Dokumentenanalyse",
       "description": "Umwandlung unstrukturierter Dokumente in strukturierte, maschinenlesbare Daten durch Python-Dienste und Prüfoberflächen.",
-      "tags": ["Python", "FastAPI", "React"]
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React"
+      ]
     },
     {
       "title": "Workflow-Automatisierung",
       "description": "Verbindung von Extraktion, Validierung und nachgelagerten Systemen über verlässliche REST-APIs.",
-      "tags": ["TypeScript", "REST", "Automatisierung"]
+      "tags": [
+        "TypeScript",
+        "REST",
+        "Automatisierung"
+      ]
     },
     {
       "title": "Sprachverarbeitung",
       "description": "Transkription und Nachverarbeitung, um gesprochene Inhalte durchsuchbar und wiederverwendbar zu machen.",
-      "tags": ["Python", "Sprache", "Pipelines"]
+      "tags": [
+        "Python",
+        "Sprache",
+        "Pipelines"
+      ]
     }
   ],
   "skills": [
     {
       "title": "Programmiersprachen",
-      "items": ["Python", "TypeScript", "Java", "JavaScript"]
+      "items": [
+        "Python",
+        "TypeScript",
+        "Java",
+        "JavaScript"
+      ]
     },
     {
       "title": "Backend & Daten",
-      "items": ["FastAPI", "Spring Boot", "REST-APIs", "Hibernate", "MongoDB", "MySQL"]
+      "items": [
+        "FastAPI",
+        "Spring Boot",
+        "REST-APIs",
+        "Hibernate",
+        "MongoDB",
+        "MySQL",
+        "Podman",
+        ""
+      ]
     },
     {
       "title": "Frontend",
-      "items": ["React", "Next.js", "Angular"]
+      "items": [
+        "React",
+        "Next.js",
+        "Angular"
+      ]
     },
     {
       "title": "KI & Methoden",
-      "items": ["LLM-Anwendungen", "Prompt-Engineering", "TDD", "JUnit", "Pair Programming"]
+      "items": [
+        "LLM-Anwendungen",
+        "Prompt-Engineering",
+        "RAG",
+        "TDD",
+        "JUnit",
+        "Pair Programming",
+        "Agile"
+      ]
     },
     {
       "title": "Sprachkenntnisse",
-      "items": ["Deutsch (Berufssicher)", "Englisch (Berufssicher)", "Bengali (Muttersprache oder zweisprachig)"]
+      "items": [
+        "Deutsch (Berufssicher)",
+        "Englisch (Berufssicher)",
+        "Bengali (Muttersprache oder zweisprachig)"
+      ]
     }
   ],
   "contact": {
