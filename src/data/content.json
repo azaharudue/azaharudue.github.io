@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "title": "Full-Stack AI Engineer",
+    "subtitle": "Building intelligent full-stack applications with modern web technologies and AI integration.",
+    "avatar": "/favicon.svg"
+  },
+  "experience": [
+    {
+      "title": "Senior Full-Stack Engineer",
+      "subtitle": "Current Role",
+      "description": "Building AI-enhanced full-scale platforms with modern React ecosystems.",
+      "tags": ["Node.js", "TypeScript", "LLMs", "Microservices"]
+    },
+    {
+      "title": "AI Research Engineer",
+      "subtitle": "Previous Role",
+      "description": "Developed AI-powered features and prototypes for internal tools.",
+      "tags": ["Python", "FastAPI", "RAG", "Vector Search"]
+    },
+    {
+      "title": "Computer Science Masters",
+      "subtitle": "Education",
+      "description": "Specializing in Machine Learning and Distributed Systems.",
+      "tags": ["Graduate", "XYZ University", "Thesis: Scalable Recommendation Systems"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Portfolio Website",
+      "description": "React + Vite + TypeScript + shadcn/ui portfolio with static export",
+      "tags": ["React", "Vite", "TypeScript", "Tailwind"],
+      "href": "#"
+    },
+    {
+      "title": "AI-Powered Code Review",
+      "description": "LLM-integrated code analysis tool with automated feedback",
+      "tags": ["Python", "OpenAI", "FastAPI"],
+      "href": "#"
+    },
+    {
+      "title": "Chat Assistant",
+      "description": "React + TypeScript chat interface with streaming responses",
+      "tags": ["React", "TypeScript", "WebSockets"],
+      "href": "#"
+    }
+  ],
+  "contact": {
+    "title": "Contact",
+    "socialLinks": {
+      "github": "azaharudue",
+      "linkedin": "azaharudue",
+      "twitter": "azaharudue"
+    },
+    "footer": "Built with React + Vite + TypeScript + shadcn/ui"
+  }
+}
