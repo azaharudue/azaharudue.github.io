@@ -22,7 +22,7 @@ function CapabilityMap({ items, eyebrow }: { items: Capability[]; eyebrow: strin
                 <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-violet/40 bg-violet/10 text-violet">
                   <Icon aria-hidden={true} size={18} />
                 </span>
-                <h3 className="font-display text-base font-semibold">{item.title}</h3>
+                <p className="font-display text-base font-semibold">{item.title}</p>
               </div>
               <p className="text-sm leading-relaxed text-muted">{item.description}</p>
             </div>

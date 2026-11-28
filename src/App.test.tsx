@@ -24,8 +24,8 @@ describe('Portfolio', () => {
 
   it('shows an AI capability map instead of the old pipeline box', () => {
     render(<App />)
-    expect(screen.getByRole('heading', { name: /agentic product delivery/i })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: /llm & genai systems/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/agentic product delivery/i).length).toBeGreaterThan(0)
+    expect(screen.getByText(/llm & genai systems/i)).toBeInTheDocument()
     expect(screen.queryByText(/ingest\.doc/i)).not.toBeInTheDocument()
   })
 

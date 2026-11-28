@@ -1,34 +1,34 @@
-# HANDOVER — Portfolio v3 (AI showcase · EN/DE · light/dark · custom domain)
+# HANDOVER — Portfolio v4 (admin panel + audience controls)
 
-Date: 2026-11-29 · CWD: `D:\projects\portfolio` · Target: https://ahcheck.info/
+Date: 2026-11-30 · CWD: `D:\projects\portfolio` · Live: https://ahcheck.info/
 
 ## What is implemented
-- **Positioning:** AI-focused software engineering / agentic product delivery; hero states what is
-  built and shipped. No invented titles, years or metrics.
-- **Capability map** replaces the unclear pipeline box: agentic product delivery, LLM & GenAI systems,
-  privacy-aware processing, production engineering — in EN and DE, with lucide icons.
-- **Contact:** no form. Mailto icon (`azaharhossain03+portfolio@gmail.com`), GitHub and LinkedIn icons.
-- **Themes:** light/dark switcher with persistence and pre-paint script.
-- **Languages:** complete EN/DE content and UI strings, persisted, with `<html lang>` sync.
-- **Technology icons** in all tag pills (react-icons/si, lucide fallback).
-- **Footer:** public-information / no-misuse restriction in both languages.
-- **Domain/deploy:** Vite base `/`, output `dist/` published by GitHub Actions to the Pages root.
-  `dist/CNAME` contains `ahcheck.info`; Pages `build_type` set to `workflow`. Old `portfolio/` removed.
+- Public site: AI-focused positioning, capability map, EN/DE, light/dark, technology icons,
+  mailto + GitHub/LinkedIn icons, footer data-use restriction.
+- **Admin panel** at `#/admin`: GitHub-backed, no backend.
+  - Sign in with a fine-grained GitHub token (Contents: write on this repo only), kept in
+    `sessionStorage`, never committed or logged; sign out clears it.
+  - Loads `src/data/content.json` and `content.de.json` via the GitHub Contents API.
+  - Generic editor for every block, language tabs, section tabs, add/remove blocks,
+    `public`/`onlyme` audience selector on each block.
+  - Save commits the JSON to `main`; the existing Pages Actions workflow deploys to ahcheck.info.
+- Public site filters out `onlyme` blocks; admin route shows all.
 
 ## Verification (fresh, before push)
 | Check | Result |
 |---|---|
-| `npm test -- --run` | 10 passed, exit 0 |
-| `npm run build` | exit 0; `dist/index.html`, CSS, JS, portrait, CNAME |
-| `npm run lint` | exit 0, no findings |
-| Playwright 1440x900 + 390x844, EN/DE, light/dark | no overflow; 0 forms; mailto present; 4 capability cards |
-| `gh api .../pages` | `build_type: workflow`, `cname: ahcheck.info` |
+| `npm test -- --run` | 14 passed, 2 files |
+| `npm run build` | exit 0; `dist/` includes CNAME and robots.txt |
+| `npm run lint` | exit 0 |
+| Playwright `#/admin` with mocked GitHub API | login → editor loads, EN/DE + section tabs, Save button |
+| Lighthouse public site | Accessibility 1.0, Best Practices 1.0, SEO 1.0 |
+| Public site | no form, capability map present, no horizontal overflow |
 
-## External DNS prerequisites (user)
-Namecheap: A `@` → 185.199.108-111.153, CNAME `www` → `azaharudue.github.io`, no apex redirect,
-no wildcard. Public DNS verified correct; local router DNS may be stale (`ipconfig /flushdns`).
-GitHub → Settings → Pages → Enforce HTTPS (was false; cert issuance can take up to 24h).
+## Note on GitHub token
+The user must create a fine-grained PAT with repository access to
+`azaharudue/azaharudue.github.io` and **Contents: read+write** permission. The token is entered in
+the browser at runtime; it is not stored in the repository and should have a short expiry.
 
 ## Outstanding
-- Admin login + per-block audience UI remains out of scope.
-- Verify `https://ahcheck.info/` returns the new build after Actions deploy.
+- Live verification after push.
+- Admin login/audience work was explicitly added to scope; no other features pending.

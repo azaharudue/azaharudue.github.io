@@ -2,7 +2,10 @@ import { useState } from 'react'
 import enContent from './content.json'
 import deContent from './content.de.json'
 
+export type Audience = 'public' | 'onlyme'
+
 export type HeroContent = {
+  audience?: Audience
   name: string
   role: string
   company: string
@@ -45,18 +48,21 @@ export type Labels = {
 }
 
 export type Capability = {
+  audience?: Audience
   title: string
   description: string
   icon: 'workflow' | 'brain' | 'shield' | 'code'
 }
 
 export type AboutContent = {
+  audience?: Audience
   title: string
   paragraphs: string[]
   focus: string[]
 }
 
 export type ExperienceItem = {
+  audience?: Audience
   role: string
   company: string
   period: string
@@ -66,23 +72,27 @@ export type ExperienceItem = {
 }
 
 export type EducationItem = {
+  audience?: Audience
   degree: string
   school: string
   period: string
 }
 
 export type ProjectItem = {
+  audience?: Audience
   title: string
   description: string
   tags: string[]
 }
 
 export type SkillGroup = {
+  audience?: Audience
   title: string
   items: string[]
 }
 
 export type ContactContent = {
+  audience?: Audience
   title: string
   description: string
   email: string

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { usePortfolioContent, type Locale } from '@/data/content'
+import { filterPublicContent, isAdminRoute } from '@/lib/admin'
+import { AdminPanel } from '@/components/AdminPanel'
 import { SkipLink, SiteHeader, SiteFooter } from '@/components/SiteChrome'
 import { Hero } from '@/components/Hero'
 import { About, Experience, Education, Projects, Skills, Contact } from '@/components/Sections'
@@ -10,19 +12,30 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(() =>
     window.localStorage.getItem(LANGUAGE_KEY) === 'de' ? 'de' : 'en',
   )
+  const [admin, setAdmin] = useState(isAdminRoute)
 
   useEffect(() => {
     document.documentElement.lang = locale
   }, [locale])
 
-  const content = usePortfolioContent(locale)
-  const labels = content.labels
+  useEffect(() => {
+    const onHashChange = () => setAdmin(isAdminRoute())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
 
   const toggleLanguage = () => {
     const next: Locale = locale === 'en' ? 'de' : 'en'
     window.localStorage.setItem(LANGUAGE_KEY, next)
     setLocale(next)
   }
+
+  const raw = usePortfolioContent(locale)
+
+  if (admin) return <AdminPanel />
+
+  const content = filterPublicContent(raw)
+  const labels = content.labels
 
   return (
     <>
@@ -46,15 +59,15 @@ export default function App() {
         onLanguageToggle={toggleLanguage}
       />
       <main id="main" tabIndex={-1}>
-        <Hero content={content.hero} capabilities={content.capabilities} labels={labels} />
-        <About content={content.about} labels={labels} />
-        <Experience items={content.experience} labels={labels} />
-        <Education items={content.education} labels={labels} />
-        <Projects items={content.projects} labels={labels} />
-        <Skills groups={content.skills} labels={labels} />
-        <Contact content={content.contact} labels={labels} />
+        {content.hero.name && <Hero content={content.hero} capabilities={content.capabilities} labels={labels} />}
+        {content.about.title && <About content={content.about} labels={labels} />}
+        {content.experience.length > 0 && <Experience items={content.experience} labels={labels} />}
+        {content.education.length > 0 && <Education items={content.education} labels={labels} />}
+        {content.projects.length > 0 && <Projects items={content.projects} labels={labels} />}
+        {content.skills.length > 0 && <Skills groups={content.skills} labels={labels} />}
+        {content.contact.title && <Contact content={content.contact} labels={labels} />}
       </main>
-      <SiteFooter text={content.contact.footer} />
+      {content.contact.footer && <SiteFooter text={content.contact.footer} />}
     </>
   )
 }
