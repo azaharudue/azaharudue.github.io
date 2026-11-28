@@ -89,7 +89,11 @@
     "navProjectsShort": "Work",
     "skipLink": "Skip to content",
     "darkThemeLabel": "Switch to dark theme",
-    "lightThemeLabel": "Switch to light theme"
+    "lightThemeLabel": "Switch to light theme",
+    "projectsShowcaseTitle": "Projects",
+    "projectsShowcaseEyebrow": "IDEAS & EXPERIMENTS",
+    "projectStatusConcept": "Concept",
+    "viewProjectLabel": "View project"
   },
   "about": {
     "title": "About",
@@ -247,5 +251,46 @@
       "linkedin": "azaharudue"
     },
     "footer": "© 2026 Azahar Hossain · Public information only. Please do not copy, repurpose or misuse this data without permission."
-  }
+  },
+  "showcaseProjects": [
+    {
+      "audience": "public",
+      "title": "Agentic document reviewer",
+      "description": "A multi-step agent that reads long documents, extracts structured fields and flags anything needing a human decision.",
+      "tags": [
+        "LLM",
+        "Agents",
+        "FastAPI"
+      ],
+      "status": "Concept",
+      "url": "",
+      "icon": "workflow"
+    },
+    {
+      "audience": "public",
+      "title": "Privacy-safe RAG assistant",
+      "description": "Retrieval over internal documents with anonymisation before indexing and source attribution on every answer.",
+      "tags": [
+        "RAG",
+        "Privacy",
+        "TypeScript"
+      ],
+      "status": "Concept",
+      "url": "",
+      "icon": "shield"
+    },
+    {
+      "audience": "public",
+      "title": "Speech-to-insight pipeline",
+      "description": "Transcription, speaker separation and summarisation that turn conversations into searchable, structured notes.",
+      "tags": [
+        "Speech",
+        "Python",
+        "GenAI"
+      ],
+      "status": "Concept",
+      "url": "",
+      "icon": "brain"
+    }
+  ]
 }

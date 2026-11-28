@@ -28,6 +28,10 @@ export type Labels = {
   verifyLabel: string
   projectsTitle: string
   projectsEyebrow: string
+  projectsShowcaseTitle: string
+  projectsShowcaseEyebrow: string
+  projectStatusConcept: string
+  viewProjectLabel: string
   skillsTitle: string
   skillsEyebrow: string
   contactEyebrow: string
@@ -57,6 +61,16 @@ export type Certification = {
   issuer: string
   icon: 'microsoft' | 'anthropic' | 'credly' | 'award'
   url: string
+}
+
+export type ShowcaseProject = {
+  audience?: Audience
+  title: string
+  description: string
+  tags: string[]
+  status: string
+  url: string
+  icon: 'workflow' | 'shield' | 'brain'
 }
 
 export type Capability = {
@@ -121,6 +135,7 @@ export type PortfolioContent = {
   education: EducationItem[]
   certifications: Certification[]
   projects: ProjectItem[]
+  showcaseProjects: ShowcaseProject[]
   skills: SkillGroup[]
   contact: ContactContent
 }
@@ -156,6 +171,7 @@ export function usePortfolioContent(locale: Locale): PortfolioContent {
     education: override?.education ?? base.education,
     certifications: override?.certifications ?? base.certifications,
     projects: override?.projects ?? base.projects,
+    showcaseProjects: override?.showcaseProjects ?? base.showcaseProjects,
     skills: override?.skills ?? base.skills,
     contact: override?.contact ?? base.contact,
   }

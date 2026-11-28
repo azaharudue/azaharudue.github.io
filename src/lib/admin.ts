@@ -46,6 +46,7 @@ export function filterPublicContent(content: PortfolioContent): PortfolioContent
     education: content.education.filter(isPublic),
     certifications: content.certifications.filter(isPublic),
     projects: content.projects.filter(isPublic),
+    showcaseProjects: content.showcaseProjects.filter(isPublic),
     skills: content.skills.filter(isPublic),
     contact: isPublic(content.contact)
       ? content.contact

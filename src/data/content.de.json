@@ -89,7 +89,11 @@
     "navProjectsShort": "Arbeit",
     "skipLink": "Zum Inhalt springen",
     "darkThemeLabel": "Zum dunklen Design wechseln",
-    "lightThemeLabel": "Zum hellen Design wechseln"
+    "lightThemeLabel": "Zum hellen Design wechseln",
+    "projectsShowcaseTitle": "Projekte",
+    "projectsShowcaseEyebrow": "IDEEN & EXPERIMENTE",
+    "projectStatusConcept": "Konzept",
+    "viewProjectLabel": "Projekt ansehen"
   },
   "about": {
     "title": "Über mich",
@@ -248,5 +252,46 @@
       "linkedin": "azaharudue"
     },
     "footer": "© 2026 Azahar Hossain · Nur öffentliche Informationen. Bitte diese Daten ohne Erlaubnis nicht kopieren, weiterverwenden oder missbrauchen."
-  }
+  },
+  "showcaseProjects": [
+    {
+      "audience": "public",
+      "title": "Agentischer Dokumentenprüfer",
+      "description": "Ein mehrstufiger Agent, der lange Dokumente liest, strukturierte Felder extrahiert und offene Entscheidungen markiert.",
+      "tags": [
+        "LLM",
+        "Agents",
+        "FastAPI"
+      ],
+      "status": "Konzept",
+      "url": "",
+      "icon": "workflow"
+    },
+    {
+      "audience": "public",
+      "title": "Datenschutzsicherer RAG-Assistent",
+      "description": "Retrieval über interne Dokumente mit Anonymisierung vor der Indexierung und Quellenangaben zu jeder Antwort.",
+      "tags": [
+        "RAG",
+        "Datenschutz",
+        "TypeScript"
+      ],
+      "status": "Konzept",
+      "url": "",
+      "icon": "shield"
+    },
+    {
+      "audience": "public",
+      "title": "Sprache-zu-Erkenntnis-Pipeline",
+      "description": "Transkription, Sprechertrennung und Zusammenfassung, die Gespräche in durchsuchbare strukturierte Notizen verwandelt.",
+      "tags": [
+        "Sprache",
+        "Python",
+        "GenAI"
+      ],
+      "status": "Konzept",
+      "url": "",
+      "icon": "brain"
+    }
+  ]
 }

@@ -17,6 +17,14 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('shows placeholder AI project concepts', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument()
+    expect(screen.getByText(/agentic document reviewer/i)).toBeInTheDocument()
+    expect(screen.getByText(/privacy-safe rag assistant/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/concept/i).length).toBeGreaterThan(0)
+  })
+
   it('shows verified certifications with links', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Certifications' })).toBeInTheDocument()

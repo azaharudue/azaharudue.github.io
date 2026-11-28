@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Award, Mail } from 'lucide-react'
+import { Award, Brain, Mail, ShieldCheck, Workflow } from 'lucide-react'
 import { FaLinkedinIn, FaMicrosoft } from 'react-icons/fa'
 import { SiAnthropic, SiCredly, SiGithub } from 'react-icons/si'
 import { getTechIcon } from '@/lib/techIcons'
@@ -11,6 +11,7 @@ import type {
   ExperienceItem,
   Labels,
   ProjectItem,
+  ShowcaseProject,
   SkillGroup,
 } from '@/data/content'
 
@@ -149,6 +150,49 @@ export function Projects({ items, labels }: { items: ProjectItem[]; labels: Labe
             <div className="mt-6"><TagList items={item.tags} /></div>
           </article>
         ))}
+      </div>
+    </Section>
+  )
+}
+
+const showcaseIcons = {
+  workflow: Workflow,
+  shield: ShieldCheck,
+  brain: Brain,
+}
+
+export function ProjectShowcase({ items, labels }: { items: ShowcaseProject[]; labels: Labels }) {
+  return (
+    <Section id="project-showcase" eyebrow={labels.projectsShowcaseEyebrow} title={labels.projectsShowcaseTitle}>
+      <div className="grid gap-5 md:grid-cols-3">
+        {items.map((item) => {
+          const Icon = showcaseIcons[item.icon] ?? Brain
+          return (
+            <article key={item.title} className="rounded-xl border border-line bg-panel/60 p-6">
+              <div className="flex items-center justify-between">
+                <span className="grid h-10 w-10 place-items-center rounded-lg border border-line bg-panel text-violet">
+                  <Icon aria-hidden={true} size={20} />
+                </span>
+                <span className="rounded-md border border-violet/40 bg-violet/10 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-lilac">
+                  {item.status}
+                </span>
+              </div>
+              <h3 className="mt-5 font-display text-lg font-semibold">{item.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
+              <div className="mt-6"><TagList items={item.tags} /></div>
+              {item.url && (
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-1 font-mono text-[11px] text-lilac underline hover:text-violet"
+                >
+                  {labels.viewProjectLabel} ↗
+                </a>
+              )}
+            </article>
+          )
+        })}
       </div>
     </Section>
   )
