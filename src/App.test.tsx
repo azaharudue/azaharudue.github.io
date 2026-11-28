@@ -17,6 +17,27 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('shows a data-use restriction in the footer', () => {
+    render(<App />)
+    expect(screen.getByText(/misuse/i)).toBeInTheDocument()
+  })
+
+  it('shows an AI capability map instead of the old pipeline box', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { name: /agentic product delivery/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /llm & genai systems/i })).toBeInTheDocument()
+    expect(screen.queryByText(/ingest\.doc/i)).not.toBeInTheDocument()
+  })
+
+  it('shows contact icons with a mailto link and social links', () => {
+    const { container } = render(<App />)
+    const mail = container.querySelector('a[href^="mailto:"]')
+    expect(mail).not.toBeNull()
+    expect(mail?.getAttribute('href')).toContain('azaharhossain03+portfolio@gmail.com')
+    expect(screen.getByRole('link', { name: /github/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /linkedin/i })).toBeInTheDocument()
+  })
+
   it('shows technology icons alongside tags', () => {
     const { container } = render(<App />)
     expect(container.querySelectorAll('li svg').length).toBeGreaterThan(5)

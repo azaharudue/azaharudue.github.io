@@ -4,11 +4,33 @@
     "role": "Software Engineer",
     "company": "IBM CIC DE",
     "location": "Germany",
-    "eyebrow": "AI & GENERATIVE AI · ENTERPRISE SOFTWARE ENGINEERING",
-    "tagline": "I turn unstructured documents and speech into dependable, production-ready systems — from data pipeline to API to interface.",
+    "eyebrow": "AI-FOCUSED SOFTWARE ENGINEERING · AGENTIC PRODUCT DELIVERY",
+    "tagline": "I build production AI systems — from LLM-backed and agentic workflows to privacy-aware document intelligence — and ship them as reliable products.",
     "primaryCta": "View experience",
     "secondaryCta": "Get in touch"
   },
+  "capabilities": [
+    {
+      "title": "Agentic product delivery",
+      "description": "Taking LLM ideas from prototype to a usable product, with the tooling and interfaces people actually need.",
+      "icon": "workflow"
+    },
+    {
+      "title": "LLM & GenAI systems",
+      "description": "Prompt engineering, document intelligence and speech processing built into dependable applications.",
+      "icon": "brain"
+    },
+    {
+      "title": "Privacy-aware processing",
+      "description": "Anonymisation and careful handling of sensitive data as part of the system, not an afterthought.",
+      "icon": "shield"
+    },
+    {
+      "title": "Production engineering",
+      "description": "Python, FastAPI, TypeScript and React behind clean, testable REST APIs.",
+      "icon": "code"
+    }
+  ],
   "labels": {
     "aboutEyebrow": "PROFILE",
     "experienceTitle": "Experience",
@@ -20,6 +42,8 @@
     "skillsTitle": "Skills",
     "skillsEyebrow": "TOOLKIT",
     "contactEyebrow": "SAY HELLO",
+    "capabilitiesEyebrow": "CAPABILITIES",
+    "emailLabel": "Email",
     "formName": "Your name",
     "formEmail": "Your email",
     "formMessage": "Message",
@@ -122,11 +146,11 @@
   "contact": {
     "title": "Contact",
     "description": "Interested in AI engineering, document intelligence, or clean API design? Send a message and I'll get back to you.",
-    "email": "",
+    "email": "azaharhossain03+portfolio@gmail.com",
     "socialLinks": {
       "github": "azaharudue",
       "linkedin": "azaharudue"
     },
-    "footer": "© 2026 Azahar Hossain · Software Engineer, IBM CIC DE"
+    "footer": "© 2026 Azahar Hossain · Public information only. Please do not copy, repurpose or misuse this data without permission."
   }
 }

@@ -46,7 +46,7 @@ export default function App() {
         onLanguageToggle={toggleLanguage}
       />
       <main id="main" tabIndex={-1}>
-        <Hero content={content.hero} />
+        <Hero content={content.hero} capabilities={content.capabilities} labels={labels} />
         <About content={content.about} labels={labels} />
         <Experience items={content.experience} labels={labels} />
         <Education items={content.education} labels={labels} />

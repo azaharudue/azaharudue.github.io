@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
-import { ContactForm } from './ContactForm'
+import { Mail } from 'lucide-react'
+import { FaLinkedinIn } from 'react-icons/fa'
+import { SiGithub } from 'react-icons/si'
 import { getTechIcon } from '@/lib/techIcons'
 import type {
   AboutContent,
@@ -134,6 +136,16 @@ export function Contact({ content, labels }: { content: ContactContent; labels: 
         <div>
           <p className="max-w-xl text-base leading-relaxed text-muted">{content.description}</p>
           <ul className="mt-6 flex flex-wrap gap-3">
+            <li>
+              <a
+                aria-label={`${labels.emailLabel} (${content.email})`}
+                href={`mailto:${content.email}`}
+                className="btn-primary inline-flex items-center gap-2 px-4 py-2 text-sm"
+              >
+                <Mail aria-hidden={true} size={16} />
+                {labels.emailLabel}
+              </a>
+            </li>
             {content.socialLinks.github && (
               <li>
                 <a
@@ -141,8 +153,9 @@ export function Contact({ content, labels }: { content: ContactContent; labels: 
                   href={`https://github.com/${content.socialLinks.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary px-4 py-2 text-sm"
+                  className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
                 >
+                  <SiGithub aria-hidden={true} size={16} />
                   GitHub
                 </a>
               </li>
@@ -154,8 +167,9 @@ export function Contact({ content, labels }: { content: ContactContent; labels: 
                   href={`https://linkedin.com/in/${content.socialLinks.linkedin}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg border border-line px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
+                  className="inline-flex items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
                 >
+                  <FaLinkedinIn aria-hidden={true} size={16} />
                   LinkedIn
                 </a>
               </li>
@@ -163,7 +177,6 @@ export function Contact({ content, labels }: { content: ContactContent; labels: 
           </ul>
         </div>
       </div>
-      <ContactForm email={content.email} labels={labels} />
     </Section>
   )
 }

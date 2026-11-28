@@ -4,11 +4,33 @@
     "role": "Softwareentwickler",
     "company": "IBM CIC DE",
     "location": "Deutschland",
-    "eyebrow": "KI & GENERATIVE KI · ENTERPRISE-SOFTWAREENTWICKLUNG",
-    "tagline": "Ich verwandle unstrukturierte Dokumente und Sprache in zuverlässige, produktionsreife Systeme – von der Datenpipeline bis zur Oberfläche.",
+    "eyebrow": "KI-FOKUSSIERTE SOFTWAREENTWICKLUNG · AGENTIC PRODUCT DELIVERY",
+    "tagline": "Ich baue Produktions-KI-Systeme – von LLM-gestützten und agentischen Workflows bis zur datenschutzbewussten Dokumentenanalyse – und bringe sie als verlässliche Produkte in den Einsatz.",
     "primaryCta": "Erfahrung ansehen",
     "secondaryCta": "Kontakt aufnehmen"
   },
+  "capabilities": [
+    {
+      "title": "Agentische Produktlieferung",
+      "description": "LLM-Ideen vom Prototyp bis zum nutzbaren Produkt – mit den Werkzeugen und Oberflächen, die Menschen wirklich brauchen.",
+      "icon": "workflow"
+    },
+    {
+      "title": "LLM- & GenAI-Systeme",
+      "description": "Prompt-Engineering, Dokumentenanalyse und Sprachverarbeitung in verlässlichen Anwendungen.",
+      "icon": "brain"
+    },
+    {
+      "title": "Datenschutzbewusste Verarbeitung",
+      "description": "Anonymisierung und sorgfältiger Umgang mit sensiblen Daten als Teil des Systems, nicht als Nachgedanken.",
+      "icon": "shield"
+    },
+    {
+      "title": "Produktionsentwicklung",
+      "description": "Python, FastAPI, TypeScript und React hinter sauberen, testbaren REST-APIs.",
+      "icon": "code"
+    }
+  ],
   "labels": {
     "aboutEyebrow": "PROFIL",
     "experienceTitle": "Erfahrung",
@@ -20,6 +42,8 @@
     "skillsTitle": "Kenntnisse",
     "skillsEyebrow": "WERKZEUGE",
     "contactEyebrow": "KONTAKT",
+    "capabilitiesEyebrow": "FÄHIGKEITEN",
+    "emailLabel": "E-Mail",
     "formName": "Ihr Name",
     "formEmail": "Ihre E-Mail",
     "formMessage": "Nachricht",
@@ -122,11 +146,11 @@
   "contact": {
     "title": "Kontakt",
     "description": "Sie interessieren sich für KI-Entwicklung, Dokumentenanalyse oder sauberes API-Design? Senden Sie eine Nachricht, und ich melde mich bei Ihnen.",
-    "email": "",
+    "email": "azaharhossain03+portfolio@gmail.com",
     "socialLinks": {
       "github": "azaharudue",
       "linkedin": "azaharudue"
     },
-    "footer": "© 2026 Azahar Hossain · Softwareentwickler, IBM CIC DE"
+    "footer": "© 2026 Azahar Hossain · Nur öffentliche Informationen. Bitte diese Daten ohne Erlaubnis nicht kopieren, weiterverwenden oder missbrauchen."
   }
 }

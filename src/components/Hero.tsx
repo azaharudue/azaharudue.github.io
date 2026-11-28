@@ -1,46 +1,51 @@
-import type { HeroContent } from '@/data/content'
+import { Brain, Code2, ShieldCheck, Workflow } from 'lucide-react'
+import type { Capability, HeroContent, Labels } from '@/data/content'
 import portrait from '@/assets/portrait.jpg'
 
-const pipelineSteps = ['ingest.doc', 'extract.fields', 'api.response']
+const capabilityIcons = {
+  workflow: Workflow,
+  brain: Brain,
+  shield: ShieldCheck,
+  code: Code2,
+}
 
-function PipelineVisual() {
+function CapabilityMap({ items, eyebrow }: { items: Capability[]; eyebrow: string }) {
   return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-md">
-      <div className="absolute -inset-6 rounded-[2rem] bg-violet/12 blur-3xl" />
-      <div className="relative rounded-2xl border border-line bg-panel/90 p-5 shadow-glow backdrop-blur">
-        <div className="flex items-center justify-between border-b border-line pb-4">
-          <span className="font-mono text-[10px] uppercase tracking-[.2em] text-muted">pipeline / document intelligence</span>
-          <span className="flex items-center gap-1.5 font-mono text-[10px] text-cyan">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan" /> ACTIVE
-          </span>
-        </div>
-        <ol className="space-y-3 pt-5">
-          {pipelineSteps.map((step, index) => (
-            <li key={step}>
-              <div className="flex items-center gap-3 rounded-xl border border-line bg-panel-2 px-4 py-3">
-                <span className="font-mono text-[10px] text-lilac">0{index + 1}</span>
-                <span className="font-mono text-xs text-text">{step}</span>
-                <span className="ml-auto h-1 w-12 rounded-full bg-gradient-to-r from-violet to-cyan opacity-80" />
+    <div>
+      <p className="mb-4 font-mono text-[11px] uppercase tracking-[.2em] text-muted">{eyebrow}</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {items.map((item) => {
+          const Icon = capabilityIcons[item.icon] ?? Code2
+          return (
+            <div key={item.title} className="rounded-2xl border border-line bg-panel/90 p-5 shadow-glow">
+              <div className="mb-3 flex items-center gap-3">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-violet/40 bg-violet/10 text-violet">
+                  <Icon aria-hidden={true} size={18} />
+                </span>
+                <h3 className="font-display text-base font-semibold">{item.title}</h3>
               </div>
-              {index < pipelineSteps.length - 1 && (
-                <div className="mx-auto h-4 w-px bg-gradient-to-b from-violet to-cyan" />
-              )}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-5 border-t border-line pt-4 font-mono text-[10px] uppercase tracking-widest text-muted">
-          raw → structured → useful
-        </p>
+              <p className="text-sm leading-relaxed text-muted">{item.description}</p>
+            </div>
+          )
+        })}
       </div>
     </div>
   )
 }
 
-export function Hero({ content }: { content: HeroContent }) {
+export function Hero({
+  content,
+  capabilities,
+  labels,
+}: {
+  content: HeroContent
+  capabilities: Capability[]
+  labels: Labels
+}) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div aria-hidden="true" className="grid-backdrop pointer-events-none absolute inset-0" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:pb-28 lg:pt-28">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:pb-28 lg:pt-28">
         <div className="reveal">
           <div className="mb-6 flex items-center gap-4">
             <img
@@ -72,7 +77,7 @@ export function Hero({ content }: { content: HeroContent }) {
           </div>
         </div>
         <div className="reveal" style={{ animationDelay: '120ms' }}>
-          <PipelineVisual />
+          <CapabilityMap items={capabilities} eyebrow={labels.capabilitiesEyebrow} />
         </div>
       </div>
     </section>

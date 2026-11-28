@@ -24,6 +24,8 @@ export type Labels = {
   skillsTitle: string
   skillsEyebrow: string
   contactEyebrow: string
+  capabilitiesEyebrow: string
+  emailLabel: string
   formName: string
   formEmail: string
   formMessage: string
@@ -40,6 +42,12 @@ export type Labels = {
   skipLink: string
   darkThemeLabel: string
   lightThemeLabel: string
+}
+
+export type Capability = {
+  title: string
+  description: string
+  icon: 'workflow' | 'brain' | 'shield' | 'code'
 }
 
 export type AboutContent = {
@@ -84,6 +92,7 @@ export type ContactContent = {
 
 export type PortfolioContent = {
   hero: HeroContent
+  capabilities: Capability[]
   labels: Labels
   about: AboutContent
   experience: ExperienceItem[]
@@ -117,6 +126,7 @@ export function usePortfolioContent(locale: Locale): PortfolioContent {
 
   return {
     hero: override?.hero ?? base.hero,
+    capabilities: override?.capabilities ?? base.capabilities,
     labels: override?.labels ?? base.labels,
     about: override?.about ?? base.about,
     experience: override?.experience ?? base.experience,

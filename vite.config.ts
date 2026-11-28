@@ -9,14 +9,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  // azaharudue.github.io is a user/organization Pages repo: the site root is '/'.
-  // The portfolio is published at /portfolio/, so the built asset URLs need that base.
-  // Override via VITE_BASE_PATH if the publish path changes.
-  base: process.env.VITE_BASE_PATH || '/portfolio/',
+  // Custom domain ahcheck.info serves the site at its root.
+  base: process.env.VITE_BASE_PATH || '/',
   build: {
-    // Pages source is branch `main`, path `/`; output must be committed at `portfolio/`
-    // so https://azaharudue.github.io/portfolio/ serves index.html.
-    outDir: 'portfolio',
+    // Published by GitHub Actions to the Pages site root.
+    outDir: 'dist',
   },
   resolve: {
     alias: {
