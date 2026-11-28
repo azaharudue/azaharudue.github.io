@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Local process notes (kept locally, not published)
+HANDOVER.md
+GLOSSARY.md
+docs/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
