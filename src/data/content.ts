@@ -18,6 +18,7 @@ export type HeroContent = {
 
 export type Labels = {
   aboutEyebrow: string
+  aboutFocusTitle: string
   experienceTitle: string
   experienceEyebrow: string
   educationTitle: string

@@ -17,6 +17,12 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('uses the Engineering Highlights heading', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { name: 'Engineering Highlights' })).toBeInTheDocument()
+    expect(screen.queryByText(/selected work/i)).not.toBeInTheDocument()
+  })
+
   it('shows spoken language proficiencies', () => {
     render(<App />)
     expect(screen.getByText(/spoken languages/i)).toBeInTheDocument()
@@ -60,7 +66,7 @@ describe('Portfolio', () => {
 
   it('renders every content section', () => {
     render(<App />)
-    for (const name of [/about/i, /experience/i, /education/i, /selected work/i, /skills/i, /contact/i]) {
+    for (const name of [/about/i, /experience/i, /education/i, /engineering highlights/i, /skills/i, /contact/i]) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument()
     }
   })

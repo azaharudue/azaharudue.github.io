@@ -56,7 +56,7 @@ export function About({ content, labels }: { content: AboutContent; labels: Labe
           {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="rounded-xl border border-line bg-panel/60 p-6">
-          <h3 className="font-mono text-[11px] uppercase tracking-widest text-lilac">{labels.projectsEyebrow}</h3>
+          <h3 className="font-mono text-[11px] uppercase tracking-widest text-lilac">{labels.aboutFocusTitle}</h3>
           <div className="mt-4"><TagList items={content.focus} /></div>
         </div>
       </div>
