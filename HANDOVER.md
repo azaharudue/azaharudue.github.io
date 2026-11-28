@@ -17,7 +17,7 @@ Domain vocabulary: `GLOSSARY.md`.
 - **Styling pipeline fixed:** `@tailwindcss/vite` added to `vite.config.ts`; `src/index.css` now has valid token colors (no raw HSL triplets), generated utilities, and no `@theme` minify warnings.
 - **Design system:** dark technical direction, Space Grotesk / Manrope / IBM Plex Mono, tokens in `src/index.css`, responsive sections, restrained motion with reduced-motion support.
 - **Page:** sticky labelled nav, skip link, split hero with a document→structured-data pipeline visual, About, Experience timeline, Education, Selected Work, Skills, Contact, footer.
-- **Content:** `src/data/content.json` now holds only verified public LinkedIn data (IBM, Deloma, Ampada, Universität Duisburg-Essen); `localStorage.portfolio_admin_override` still overrides at runtime.
+- **Content:** `src/data/content.json` now holds only verified public LinkedIn data (IBM, Deloma, Ampada, Universität Duisburg-Essen). Per user correction, Deloma is labelled "Working Student · Software Developer" and Ampada "Intern · Back End Developer". `localStorage.portfolio_admin_override` still overrides at runtime.
 - **Quality:** accessible landmarks/headings/focus, `meta description`, `theme-color`, lint ignores build output.
 
 ## Verification evidence (fresh, before push)

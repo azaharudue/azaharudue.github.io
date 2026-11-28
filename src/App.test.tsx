@@ -35,6 +35,8 @@ describe('Portfolio', () => {
     expect(screen.getByText(/Deloma/i)).toBeInTheDocument()
     expect(screen.getByText(/Ampada/i)).toBeInTheDocument()
     expect(screen.getByText(/Universität Duisburg-Essen/i)).toBeInTheDocument()
+    expect(screen.getByText(/working student/i)).toBeInTheDocument()
+    expect(screen.getByText(/intern · back end developer/i)).toBeInTheDocument()
     expect(screen.queryByText(/Senior Full-Stack Engineer/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/AI Research Engineer/i)).not.toBeInTheDocument()
   })
