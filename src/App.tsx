@@ -1,69 +1,59 @@
 import { useState, useEffect } from 'react'
 import heroImg from '@/assets/hero.png'
+import contentData from '@/data/content.json'
 
-const DEFAULT_HERO = {
-  title: 'Portfolio',
-  subtitle: 'Full-Stack AI Engineer building intelligent applications with modern web technologies.',
+type Hero = { title: string; subtitle: string; avatar?: string }
+type Experience = { title: string; subtitle?: string; description: string; tags?: string[] }
+type Project = { title: string; description: string; tags?: string[]; href?: string }
+type Contact = {
+  title: string
+  socialLinks: { github?: string; linkedin?: string; twitter?: string }
+  footer: string
+}
+type PortfolioContent = {
+  hero: Hero
+  experience: Experience[]
+  projects: Project[]
+  contact: Contact
 }
 
-const DEFAULT_EXPERIENCE: readonly [] = []
+const BUNDLED_CONTENT = contentData as PortfolioContent
 
-const DEFAULT_PROJECTS: readonly [] = []
-
-const DEFAULT_CONTACT = {
-  title: 'Contact',
-  socialLinks: { github: '', linkedin: '', twitter: '' },
-  footer: 'Built with React + Vite + TypeScript + shadcn/ui',
+const DEFAULT_CONTENT: PortfolioContent = {
+  hero: {
+    title: 'Portfolio',
+    subtitle: 'Full-Stack AI Engineer building intelligent applications with modern web technologies.',
+  },
+  experience: [],
+  projects: [],
+  contact: {
+    title: 'Contact',
+    socialLinks: {},
+    footer: 'Built with React + Vite + TypeScript',
+  },
 }
 
-// Load content from JSON, with optional override from localStorage for admin edits
-const DEFAULT_CONTENT_URL = '/data/content.json'
-
-function usePortfolioContent() {
-  const [rawContent, setRawContent] = useState<any>({
-    hero: DEFAULT_HERO,
-    experience: DEFAULT_EXPERIENCE,
-    projects: DEFAULT_PROJECTS,
-    contact: DEFAULT_CONTACT,
-  })
-
-  const [overrideContent, setOverrideContent] = useState<any>(null)
+// Content is bundled at build time so it works on GitHub Pages at any base path.
+// An admin override saved in localStorage takes precedence at runtime.
+function usePortfolioContent(): PortfolioContent {
+  const [override, setOverride] = useState<Partial<PortfolioContent> | null>(null)
 
   useEffect(() => {
-    const loadContent = async () => {
-      const storedOverride = typeof window !== 'undefined'
-        ? localStorage.getItem('portfolio_admin_override')
-        : null
-
-      if (storedOverride) {
-        try { setOverrideContent(JSON.parse(storedOverride)) } catch (e) { console.error(e) }
-      }
-
-      try {
-        const response = await fetch(DEFAULT_CONTENT_URL + '?' + new Date().getTime())
-        const defaultData = await response.json()
-        setRawContent({
-          hero: defaultData.hero || DEFAULT_HERO,
-          experience: defaultData.experience || DEFAULT_EXPERIENCE,
-          projects: defaultData.projects || DEFAULT_PROJECTS,
-          contact: defaultData.contact || DEFAULT_CONTACT,
-        })
-      } catch (e) {
-        console.error('Failed to load content from JSON, using defaults:', e)
-      }
+    try {
+      const stored = window.localStorage.getItem('portfolio_admin_override')
+      if (stored) setOverride(JSON.parse(stored) as Partial<PortfolioContent>)
+    } catch (error) {
+      console.error('Failed to load admin override:', error)
     }
-
-    loadContent()
   }, [])
 
-  // Merge: admin override > JSON content > defaults
-  const getValue = (override: any, source: any, fallback: any) => override ?? source ?? fallback
+  const base = BUNDLED_CONTENT ?? DEFAULT_CONTENT
 
   return {
-    hero: getValue(overrideContent?.hero, rawContent.hero, DEFAULT_HERO),
-    experience: getValue(overrideContent?.experience, rawContent.experience, DEFAULT_EXPERIENCE),
-    projects: getValue(overrideContent?.projects, rawContent.projects, DEFAULT_PROJECTS),
-    contact: getValue(overrideContent?.contact, rawContent.contact, DEFAULT_CONTACT),
+    hero: override?.hero ?? base.hero ?? DEFAULT_CONTENT.hero,
+    experience: override?.experience ?? base.experience ?? DEFAULT_CONTENT.experience,
+    projects: override?.projects ?? base.projects ?? DEFAULT_CONTENT.projects,
+    contact: override?.contact ?? base.contact ?? DEFAULT_CONTENT.contact,
   }
 }
 
@@ -97,13 +87,16 @@ export default function App() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Experience</h2>
             <div className="space-y-4">
-              {experience.map((exp: any, idx: number) => (
+              {experience.map((exp, idx) => (
                 <div key={idx} className="rounded-lg border border-border/50 bg-card p-6">
                   <h3 className="text-xl font-medium mb-2">{exp.title}</h3>
+                  {exp.subtitle && (
+                    <p className="text-sm font-medium text-muted-foreground mb-1">{exp.subtitle}</p>
+                  )}
                   <p className="text-muted-foreground">{exp.description}</p>
-                  {exp.tags?.length && (
-                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground">
-                      {exp.tags.map((tag: string) => (
+                  {exp.tags && exp.tags.length > 0 && (
+                    <ul className="list-disc list-inside space-y-1 text-sm text-muted-foreground mt-3">
+                      {exp.tags.map((tag) => (
                         <li key={tag}>{tag}</li>
                       ))}
                     </ul>
@@ -120,12 +113,12 @@ export default function App() {
           <div className="max-w-6xl mx-auto">
             <h2 className="text-3xl font-bold mb-6">Projects</h2>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {projects.map((proj: any, idx: number) => (
+              {projects.map((proj, idx) => (
                 <div key={idx} className="rounded-lg border border-border/50 bg-card p-6 hover:bg-accent/10 transition-colors">
                   <h3 className="text-lg font-medium mb-2">{proj.title}</h3>
                   <p className="text-muted-foreground line-clamp-2 mb-4">{proj.description}</p>
                   <div className="flex flex-wrap gap-2">
-                    {proj.tags?.map((tag: string) => (
+                    {proj.tags?.map((tag) => (
                       <span key={tag} className="text-xs font-medium uppercase tracking-wider text-muted/60 rounded bg-muted/20 px-2 py-1">
                         {tag}
                       </span>

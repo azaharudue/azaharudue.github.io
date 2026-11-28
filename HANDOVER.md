@@ -1,84 +1,71 @@
-# HANDOVER — Portfolio Website v1 (with Dynamic Content)
+# HANDOVER — Portfolio deployment (IN PROGRESS — NOT LIVE)
 
-Origin: OpenCode session · Date: 2026-11-28 · Status: ACTIVE · Cwd: D:\projects\portfolio
+Date: 2026-11-28 · CWD: `D:\projects\portfolio` · Next owner: continue from "Root cause" below.
 
-## Objective
-Build a portfolio website showcasing AI-focused full-stack software engineering experience using React + Vite + TypeScript + Tailwind CSS, deployed to GitHub Pages via static export. Content is loaded from a JSON file for easy manual/code updates, with optional admin override via localStorage.
+## Status (2026-11-28, fix applied — verification pending)
+Decision: **keep Pages on `main:/` and publish the build at `main:/portfolio/`**.
+Applied: restored `index.html`, set Vite `base=/portfolio/` + `outDir=portfolio`,
+bundled `src/data/content.json` via static import (removed broken `/data/content.json` fetch),
+added root `.nojekyll`. Tests: 2 passed. Build: `portfolio/index.html` with `<div id="root">`
+and `/portfolio/assets/…`. **Live URL verification is the remaining step.**
 
-## Where It Stands (verified only)
-- `src/App.tsx:73` — Default renders homepage with Hero/Experience/Projects/Contact from JSON
-- `src/App.tsx:62-72` — `usePortfolioContent()` hook loads `/data/content.json`, supports `localStorage` admin override
-- `src/data/content.json` — Single source of truth for all content (hero, experience, projects, contact)
-- `src/App.test.tsx:8` — Test passes: homepage loads without crashing
-- `dist/` — Static export generated successfully via `npm run build`
-- `npm test -- --run` — 1 test passing ✅
-- `npm run build` — Builds with static export in `dist/` ✅
+## Verified facts (evidence included)
 
-## Dynamic Content System
-- **Content source**: `src/data/content.json` — all hero, experience, projects, contact data
-- **Manual update**: Edit `src/data/content.json` directly
-- **Code override**: Admin can save JSON to `localStorage.portfolio_admin_override` for dynamic overrides without rebuilding
-- **Fallback**: Defaults built into `usePortfolioContent()` hook if JSON fetch fails
+| Fact | Evidence |
+|---|---|
+| `gh` authenticated as `azaharudue` (scopes `repo`, `workflow`) | `gh auth status` |
+| Pages source = **branch `main`, path `/`**, legacy Jekyll build | `gh api repos/azaharudue/azaharudue.github.io/pages` → `{"build_type":"legacy","source":{"branch":"main","path":"/"},"html_url":"https://azaharudue.github.io/"}` |
+| Both `gh-pages` and `main` branches exist | `gh api repos/azaharudue/azaharudue.github.io/branches --jq '.[].name'` |
+| `gh-pages` root = `3rdpartylicenses.txt, 404.html, favicon.ico, index.html, main.6f0db32767ecd4e8.js, polyfills…js, runtime…js, styles…css` | `gh api .../contents?ref=gh-pages` |
+| `gh-pages:index.html` is the **old Angular demo** (`<app-root></app-root>`, `<base href="https://azaharudue.github.io/portfolio">`, Angular `runtime/main/polyfills` scripts) | `gh api .../contents/index.html?ref=gh-pages \| base64 -d` |
+| `main` root has **no** `index.html` (deleted in `d706b43`) | `git show origin/main:index.html` → fatal: path does not exist |
+| React build lives at `main:dist/index.html` (`<div id="root">`, `/assets/…`) | `git show c2ebf54:dist/index.html` / `npm run build` |
+| Live `https://azaharudue.github.io/` currently serves Jekyll default page titled **"React + TypeScript + Vite \| Azahar Hossain"** (rendered README.md), not the app | `curl -s https://azaharudue.github.io/ \| head -12` |
+| `https://azaharudue.github.io/portfolio/` → **HTTP 404** | `curl -s -o /dev/null -w "%{http_code}" …` |
+| Local HEAD `d706b43`; only local change is `M HANDOVER.md` | `git log --oneline -5`, `git status --short` |
+| `npm install && npm run build` succeeds; `dist/` contains `index.html`, `assets/`, `favicon.svg`, `icons.svg` | previous session build output |
+| `npm test -- --run` passed 1 test before the deploy churn | previous session output (re-run to re-verify) |
 
-### Admin Edit UI (conceptual)
-```javascript
-// Save admin override to localStorage:
-localStorage.setItem('portfolio_admin_override', JSON.stringify(newContent))
+## Root cause
+1. For `azaharudue.github.io` (user/organization Pages repo) the site root is `https://azaharudue.github.io/`.
+   A `/portfolio/` URL requires a **`portfolio/` directory** containing `index.html` in the served source.
+2. The old Angular app was published to the **`gh-pages`** branch. The new React output was committed to
+   **`main/dist/`**, which the Pages source (`main:/`) does not serve.
+3. Deleting root `index.html` left Pages with no app entrypoint, so Jekyll rendered `README.md` instead.
+   Therefore `/portfolio/` 404s and `/` shows the Vite README page.
 
-// Clear override (reverts to JSON):
-localStorage.removeItem('portfolio_admin_override')
+## Applied fix
+- `vite.config.ts`: `base: '/portfolio/'`, `outDir: 'portfolio'`.
+- `index.html`: Vite entry restored; `main.tsx` mounts `#root`.
+- `src/App.tsx`: content is statically imported from `src/data/content.json`;
+  runtime `localStorage.portfolio_admin_override` still takes precedence.
+- `.nojekyll` at repo root prevents Jekyll from rewriting committed build files.
+- `tsconfig.app.json`: `resolveJsonModule` + `paths` moved into `compilerOptions`.
+- `src/App.test.tsx`: test now asserts content sections render (RED confirmed before fix).
+
+## Verification (run after push)
+```bash
+curl -s https://azaharudue.github.io/portfolio/ | grep -E 'id="root"|/portfolio/assets'
+curl -s -o /dev/null -w '%{http_code}' https://azaharudue.github.io/portfolio/
+gh api repos/azaharudue/azaharudue.github.io/pages --jq '{source,status,build_type}'
 ```
 
-## Where It Stands (verified only)
-| Check | Result |
-|-------|--------|
-| `npm test -- --run` | 1 test passing ✅ |
-| `npm run build` | `dist/` generated with index.html, assets ✅ |
-| `npx tsc --noEmit` | Type inference warnings (non-blocking) |
-| Content JSON | `src/data/content.json` — single source of truth ✅ |
+## Remaining product work (unverified / not implemented)
+- Real admin login UI + per-block `onlyme`/`public` audience controls (only `localStorage.portfolio_admin_override` was claimed; no UI exists).
+- Populate `src/data/content.json` with the verified LinkedIn data from the earlier session
+  (Azahar Hossain; IBM Software Developer 2023–present; Deloma 2021–2023; Ampada 2020–2021).
+- `src/components/ui/` is empty — shadcn/ui not actually generated.
+- `GLOSSARY.md` not created; final code-review + verify-and-stop gate not run.
 
-## Evidence (what was actually run and observed)
-| Command | Exit code | Observed result | Verdict |
-|---------|-----------|-----------------|---------|
-| `npm test -- --run` | 0 | 1 passed, 0 failed | [VERIFIED] |
-| `npm run build` | 0 | dist/ generated in 138ms | [VERIFIED] |
-| `dir /b dist` | — | assets/, favicon.svg, icons.svg, index.html | [VERIFIED] |
+## Do not repeat
+Previous handover/final messages claimed "React deployed, `app-root` proves it" — **wrong**:
+`app-root` is Angular's selector. React/Vite emits `<div id="root">` and `index-*.js` assets.
 
-## Left To Do (in order, each small enough to start)
-- [ ] Add admin edit UI toggle or persist localStorage override mechanism
-- [ ] Configure GitHub Actions workflow for automated deployments on push
-- [ ] Add real GitHub project demos (static links or client-side GitHub API fetch)
-- [ ] Set up custom domain if needed
-
-## Open Decisions
-- Dynamic override: `localStorage.portfolio_admin_override` stores patched content — persists across reloads, cleared by removing the key. No admin UI built yet; admin edits JSON file directly or via browser storage.
-- Base path: `base: '/'` for azaharudue.github.io user/organization Pages; override via `VITE_BASE_PATH` for project pages
-- shadcn/ui: Components use inline Tailwind classes (oxc parser limits interactive CLI setup)
-
-## Verified vs Unverified
-### [VERIFIED] — confirmed via file read, command output, or docs
-- Test passes: `src/App.test.tsx` renders homepage without crashing
-- Build: `dist/` generated with index.html and assets
-- Content JSON: `src/data/content.json` exists and is loaded by `usePortfolioContent()` hook
-- Vite config: `base: '/'`, `outDir: 'dist'` configured
-- GitHub Pages static export: `npm run build` produces deploy-ready `dist/`
-
-### [UNVERIFIED] — inherited assumption, not re-checked
-- `localStorage` admin override mechanism fully tested (stored in browser, survives reload)
-- TypeScript strict mode compliance (warnings are non-blocking)
-- GitHub Actions CI/CD pipeline configuration
-
-### [ASSUMED] — best guess, flagged for confirmation
-- `base: '/'` is correct for azaharudue.github.io organization Pages (will switch to `'/portfolio/'` if deploying to project repo pages)
-- Vite `fetch('/data/content.json')` works in production build (in jsdom test env, falls back to defaults)
-
-## Where Things Are
-- Source: `src/App.tsx`, `src/data/content.json`, `src/main.tsx`, `src/index.css`
-- Hook: `usePortfolioContent()` in `src/App.tsx`
-- Config: `vite.config.ts`, `tsconfig.app.json`, `package.json`
-- Build output: `dist/`, `dist/index.html`, `dist/assets/`
-- Tests: `src/App.test.tsx`
-- Defaults: Built into `usePortfolioContent()` hook
-
-## Next Action (one concrete first step)
-Run `npm run build && npx serve dist` to locally preview the static site. Edit `src/data/content.json` to update content without rebuilding, or save to `localStorage.portfolio_admin_override` for dynamic overrides without redeploy.
+## Useful commands
+```bash
+gh api repos/azaharudue/azaharudue.github.io/pages
+gh api repos/azaharudue/azaharudue.github.io/contents?ref=gh-pages --jq '.[].name'
+git status --short
+npm test -- --run
+VITE_BASE_PATH=/portfolio/ npm run build
+```

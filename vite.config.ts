@@ -8,11 +8,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages base path. For user/organization pages (azaharudue.github.io) use '/'.
-  // For project pages use '/<repo-name>/'. Override via VITE_BASE_PATH env var.
-  base: process.env.VITE_BASE_PATH || '/',
+  // azaharudue.github.io is a user/organization Pages repo: the site root is '/'.
+  // The portfolio is published at /portfolio/, so the built asset URLs need that base.
+  // Override via VITE_BASE_PATH if the publish path changes.
+  base: process.env.VITE_BASE_PATH || '/portfolio/',
   build: {
-    outDir: 'dist',
+    // Pages source is branch `main`, path `/`; output must be committed at `portfolio/`
+    // so https://azaharudue.github.io/portfolio/ serves index.html.
+    outDir: 'portfolio',
   },
   resolve: {
     alias: {
