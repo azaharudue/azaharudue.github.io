@@ -112,7 +112,14 @@
       "period": "Mar 2023 — Present",
       "location": "Magdeburg, Germany",
       "description": "Deliver document-intelligence and workflow-automation capabilities for enterprise use, including anonymisation and speech-processing pipelines. Build REST APIs with Python and FastAPI alongside React/Next.js interfaces, applying prompt engineering to LLM-backed features.",
-      "tags": ["Python", "FastAPI", "TypeScript", "React", "Next.js", "Prompt engineering"]
+      "tags": [
+        "Python",
+        "FastAPI",
+        "TypeScript",
+        "React",
+        "Next.js",
+        "Prompt engineering"
+      ]
     },
     {
       "role": "Working Student · Software Developer",
@@ -120,7 +127,14 @@
       "period": "Jun 2021 — Feb 2023",
       "location": "Krefeld, Germany",
       "description": "Built Java EE features with JSF, Hibernate and MySQL, including SEPA-XML processing with JAXB. Drove quality through TDD with JUnit and pair programming; thesis work explored OR-Tools and JSprit for routing optimisation.",
-      "tags": ["Java EE", "JSF", "Hibernate", "MySQL", "JUnit", "OR-Tools"]
+      "tags": [
+        "Java EE",
+        "JSF",
+        "Hibernate",
+        "MySQL",
+        "JUnit",
+        "OR-Tools"
+      ]
     },
     {
       "role": "Intern · Back End Developer",
@@ -128,7 +142,13 @@
       "period": "Nov 2020 — Jan 2021",
       "location": "Germany",
       "description": "Implemented Java and Spring Boot back-end services for Angular front ends with MongoDB persistence, working in an agile Jira, Bitbucket and Jenkins delivery workflow. Mentored two interns.",
-      "tags": ["Java", "Spring Boot", "Angular", "MongoDB", "Jenkins"]
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "MongoDB",
+        "Jenkins"
+      ]
     }
   ],
   "education": [
@@ -142,39 +162,80 @@
     {
       "title": "Document intelligence",
       "description": "Converting unstructured documents into structured, machine-readable data through Python services and review interfaces.",
-      "tags": ["Python", "FastAPI", "React"]
+      "tags": [
+        "Python",
+        "FastAPI",
+        "React"
+      ]
     },
     {
       "title": "Workflow automation",
       "description": "Connecting extraction, validation and downstream systems with dependable REST APIs.",
-      "tags": ["TypeScript", "REST", "Automation"]
+      "tags": [
+        "TypeScript",
+        "REST",
+        "Automation"
+      ]
     },
     {
       "title": "Speech processing",
       "description": "Transcription and post-processing pipelines that make spoken content searchable and reusable.",
-      "tags": ["Python", "Speech", "Pipelines"]
+      "tags": [
+        "Python",
+        "Speech",
+        "Pipelines"
+      ]
     }
   ],
   "skills": [
     {
       "title": "Programming languages",
-      "items": ["Python", "TypeScript", "Java", "JavaScript"]
+      "items": [
+        "Python",
+        "TypeScript",
+        "Java",
+        "JavaScript",
+        "C++"
+      ]
     },
     {
       "title": "Backend & data",
-      "items": ["FastAPI", "Spring Boot", "REST APIs", "Hibernate", "MongoDB", "MySQL"]
+      "items": [
+        "FastAPI",
+        "Spring Boot",
+        "REST APIs",
+        "Hibernate",
+        "MongoDB",
+        "MySQL"
+      ]
     },
     {
       "title": "Frontend",
-      "items": ["React", "Next.js", "Angular"]
+      "items": [
+        "React",
+        "Next.js",
+        "ViteJs",
+        "Angular"
+      ]
     },
     {
       "title": "AI & practices",
-      "items": ["LLM applications", "Prompt engineering", "TDD", "JUnit", "Pair programming"]
+      "items": [
+        "LLM applications",
+        "Prompt engineering",
+        "RAG",
+        "TDD",
+        "JUnit",
+        "Pair programming"
+      ]
     },
     {
       "title": "Spoken languages",
-      "items": ["German (Professional working)", "English (Professional working)", "Bengali (Native or bilingual)"]
+      "items": [
+        "German (Professional working)",
+        "English (Professional working)",
+        "Bengali (Native or bilingual)"
+      ]
     }
   ],
   "contact": {
