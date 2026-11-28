@@ -7,6 +7,21 @@
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
+  --color-ink: #f7f7f5;
+  --color-panel: #ffffff;
+  --color-panel-2: #f1f2f6;
+  --color-line: #dcdce4;
+  --color-text: #171821;
+  --color-muted: #4c5266;
+  --color-violet: #6d28d9;
+  --color-violet-deep: #5b21b6;
+  --color-lilac: #7c3aed;
+  --color-cyan: #0f766e;
+
+  --shadow-glow: 0 24px 70px -28px rgba(109, 40, 217, 0.28);
+}
+
+[data-theme="dark"] {
   --color-ink: #0a0b14;
   --color-panel: #121426;
   --color-panel-2: #171a31;
@@ -17,8 +32,26 @@
   --color-violet-deep: #6d28d9;
   --color-lilac: #c4b5fd;
   --color-cyan: #5eead4;
-
   --shadow-glow: 0 24px 70px -28px rgba(139, 92, 246, 0.55);
+}
+
+[data-theme="dark"] .grid-backdrop {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+}
+
+.btn-primary {
+  border-radius: 0.5rem;
+  background: var(--color-violet-deep);
+  color: #fff;
+  font-weight: 600;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.btn-primary:hover {
+  background: var(--color-lilac);
+  color: var(--color-ink);
 }
 
 @layer base {
@@ -40,7 +73,7 @@
   }
 
   ::selection {
-    background: var(--color-violet);
+    background: var(--color-violet-deep);
     color: #fff;
   }
 }
@@ -56,8 +89,8 @@
 
 .grid-backdrop {
   background-image:
-    linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+    linear-gradient(rgba(23, 24, 33, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 24, 33, .055) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
   mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);

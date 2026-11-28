@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import rawContent from './content.json'
+import enContent from './content.json'
+import deContent from './content.de.json'
 
 export type HeroContent = {
   name: string
@@ -10,6 +11,35 @@ export type HeroContent = {
   tagline: string
   primaryCta: string
   secondaryCta: string
+}
+
+export type Labels = {
+  aboutEyebrow: string
+  experienceTitle: string
+  experienceEyebrow: string
+  educationTitle: string
+  educationEyebrow: string
+  projectsTitle: string
+  projectsEyebrow: string
+  skillsTitle: string
+  skillsEyebrow: string
+  contactEyebrow: string
+  formName: string
+  formEmail: string
+  formMessage: string
+  formSubmit: string
+  formHint: string
+  errorName: string
+  errorEmail: string
+  errorMessage: string
+  errorNoEmail: string
+  mailSubjectPrefix: string
+  languageLabel: string
+  navAboutShort: string
+  navProjectsShort: string
+  skipLink: string
+  darkThemeLabel: string
+  lightThemeLabel: string
 }
 
 export type AboutContent = {
@@ -47,12 +77,14 @@ export type SkillGroup = {
 export type ContactContent = {
   title: string
   description: string
+  email: string
   socialLinks: { github?: string; linkedin?: string }
   footer: string
 }
 
 export type PortfolioContent = {
   hero: HeroContent
+  labels: Labels
   about: AboutContent
   experience: ExperienceItem[]
   education: EducationItem[]
@@ -61,11 +93,16 @@ export type PortfolioContent = {
   contact: ContactContent
 }
 
-export const bundledContent = rawContent as PortfolioContent
+export type Locale = 'en' | 'de'
+
+export const contentByLocale: Record<Locale, PortfolioContent> = {
+  en: enContent as PortfolioContent,
+  de: deContent as PortfolioContent,
+}
 
 const OVERRIDE_KEY = 'portfolio_admin_override'
 
-export function usePortfolioContent(): PortfolioContent {
+export function usePortfolioContent(locale: Locale): PortfolioContent {
   const [override] = useState<Partial<PortfolioContent> | null>(() => {
     try {
       const stored = window.localStorage.getItem(OVERRIDE_KEY)
@@ -76,13 +113,16 @@ export function usePortfolioContent(): PortfolioContent {
     }
   })
 
+  const base = contentByLocale[locale]
+
   return {
-    hero: override?.hero ?? bundledContent.hero,
-    about: override?.about ?? bundledContent.about,
-    experience: override?.experience ?? bundledContent.experience,
-    education: override?.education ?? bundledContent.education,
-    projects: override?.projects ?? bundledContent.projects,
-    skills: override?.skills ?? bundledContent.skills,
-    contact: override?.contact ?? bundledContent.contact,
+    hero: override?.hero ?? base.hero,
+    labels: override?.labels ?? base.labels,
+    about: override?.about ?? base.about,
+    experience: override?.experience ?? base.experience,
+    education: override?.education ?? base.education,
+    projects: override?.projects ?? base.projects,
+    skills: override?.skills ?? base.skills,
+    contact: override?.contact ?? base.contact,
   }
 }

@@ -63,7 +63,7 @@ export function Hero({ content }: { content: HeroContent }) {
           </p>
           <p className="mt-4 font-mono text-xs text-muted">{content.location}</p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#experience" className="rounded-lg bg-violet-deep px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-lilac hover:text-ink">
+            <a href="#experience" className="btn-primary px-5 py-3 text-sm">
               {content.primaryCta}
             </a>
             <a href="#contact" className="rounded-lg border border-line px-5 py-3 text-sm font-semibold text-text transition-colors hover:border-lilac hover:text-lilac">

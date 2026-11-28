@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react'
+import { ContactForm } from './ContactForm'
+import { getTechIcon } from '@/lib/techIcons'
 import type {
   AboutContent,
+  ContactContent,
   EducationItem,
   ExperienceItem,
+  Labels,
   ProjectItem,
   SkillGroup,
-  ContactContent,
 } from '@/data/content'
 
 type SectionProps = {
@@ -30,24 +33,28 @@ function Section({ id, eyebrow, title, children }: SectionProps) {
 function TagList({ items }: { items: string[] }) {
   return (
     <ul className="flex flex-wrap gap-2">
-      {items.map((item) => (
-        <li key={item} className="rounded-md border border-line bg-panel/70 px-2.5 py-1 font-mono text-[11px] text-muted">
-          {item}
-        </li>
-      ))}
+      {items.map((item) => {
+        const Icon = getTechIcon(item)
+        return (
+          <li key={item} className="inline-flex items-center gap-1.5 rounded-md border border-line bg-panel/70 px-2.5 py-1 font-mono text-[11px] text-muted">
+            <Icon aria-hidden={true} size={12} className="text-violet" />
+            {item}
+          </li>
+        )
+      })}
     </ul>
   )
 }
 
-export function About({ content }: { content: AboutContent }) {
+export function About({ content, labels }: { content: AboutContent; labels: Labels }) {
   return (
-    <Section id="about" eyebrow="Profile" title={content.title}>
+    <Section id="about" eyebrow={labels.aboutEyebrow} title={content.title}>
       <div className="grid gap-10 md:grid-cols-[1.3fr_.7fr]">
         <div className="space-y-5 text-[15px] leading-relaxed text-muted">
           {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         <div className="rounded-xl border border-line bg-panel/60 p-6">
-          <h3 className="font-mono text-[11px] uppercase tracking-widest text-lilac">Focus areas</h3>
+          <h3 className="font-mono text-[11px] uppercase tracking-widest text-lilac">{labels.projectsEyebrow}</h3>
           <div className="mt-4"><TagList items={content.focus} /></div>
         </div>
       </div>
@@ -55,9 +62,9 @@ export function About({ content }: { content: AboutContent }) {
   )
 }
 
-export function Experience({ items }: { items: ExperienceItem[] }) {
+export function Experience({ items, labels }: { items: ExperienceItem[]; labels: Labels }) {
   return (
-    <Section id="experience" eyebrow="Track record" title="Experience">
+    <Section id="experience" eyebrow={labels.experienceEyebrow} title={labels.experienceTitle}>
       <ol className="relative space-y-10 border-l border-line pl-6 sm:pl-8">
         {items.map((item) => (
           <li key={`${item.company}-${item.period}`} className="relative">
@@ -74,9 +81,9 @@ export function Experience({ items }: { items: ExperienceItem[] }) {
   )
 }
 
-export function Education({ items }: { items: EducationItem[] }) {
+export function Education({ items, labels }: { items: EducationItem[]; labels: Labels }) {
   return (
-    <Section id="education" eyebrow="Foundation" title="Education">
+    <Section id="education" eyebrow={labels.educationEyebrow} title={labels.educationTitle}>
       <div className="grid gap-4">
         {items.map((item) => (
           <div key={item.school} className="rounded-xl border border-line bg-panel/60 p-6">
@@ -89,12 +96,12 @@ export function Education({ items }: { items: EducationItem[] }) {
   )
 }
 
-export function Projects({ items }: { items: ProjectItem[] }) {
+export function Projects({ items, labels }: { items: ProjectItem[]; labels: Labels }) {
   return (
-    <Section id="projects" eyebrow="Focus areas" title="Selected Work">
+    <Section id="projects" eyebrow={labels.projectsEyebrow} title={labels.projectsTitle}>
       <div className="grid gap-5 md:grid-cols-3">
         {items.map((item) => (
-          <article key={item.title} className="group rounded-xl border border-line bg-panel/60 p-6 transition-colors hover:border-violet/60 hover:bg-panel">
+          <article key={item.title} className="rounded-xl border border-line bg-panel/60 p-6 transition-colors hover:border-violet/60 hover:bg-panel">
             <h3 className="font-display text-lg font-semibold">{item.title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-muted">{item.description}</p>
             <div className="mt-6"><TagList items={item.tags} /></div>
@@ -105,9 +112,9 @@ export function Projects({ items }: { items: ProjectItem[] }) {
   )
 }
 
-export function Skills({ groups }: { groups: SkillGroup[] }) {
+export function Skills({ groups, labels }: { groups: SkillGroup[]; labels: Labels }) {
   return (
-    <Section id="skills" eyebrow="Toolkit" title="Skills">
+    <Section id="skills" eyebrow={labels.skillsEyebrow} title={labels.skillsTitle}>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {groups.map((group) => (
           <div key={group.title} className="rounded-xl border border-line bg-panel/60 p-6">
@@ -120,9 +127,9 @@ export function Skills({ groups }: { groups: SkillGroup[] }) {
   )
 }
 
-export function Contact({ content }: { content: ContactContent }) {
+export function Contact({ content, labels }: { content: ContactContent; labels: Labels }) {
   return (
-    <Section id="contact" eyebrow="Say hello" title={content.title}>
+    <Section id="contact" eyebrow={labels.contactEyebrow} title={content.title}>
       <div className="flex flex-col gap-8 rounded-2xl border border-line bg-panel/60 p-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="max-w-xl text-base leading-relaxed text-muted">{content.description}</p>
@@ -134,7 +141,7 @@ export function Contact({ content }: { content: ContactContent }) {
                   href={`https://github.com/${content.socialLinks.github}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-lg bg-violet-deep px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-lilac hover:text-ink"
+                  className="btn-primary px-4 py-2 text-sm"
                 >
                   GitHub
                 </a>
@@ -156,6 +163,7 @@ export function Contact({ content }: { content: ContactContent }) {
           </ul>
         </div>
       </div>
+      <ContactForm email={content.email} labels={labels} />
     </Section>
   )
 }

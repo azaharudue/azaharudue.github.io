@@ -4,16 +4,44 @@
     "role": "Software Engineer",
     "company": "IBM CIC DE",
     "location": "Germany",
-    "eyebrow": "AI & GENERATIVE AI · LLM APPLICATIONS",
-    "tagline": "I build systems that turn messy documents and speech into something a machine can actually use.",
+    "eyebrow": "AI & GENERATIVE AI · ENTERPRISE SOFTWARE ENGINEERING",
+    "tagline": "I turn unstructured documents and speech into dependable, production-ready systems — from data pipeline to API to interface.",
     "primaryCta": "View experience",
     "secondaryCta": "Get in touch"
+  },
+  "labels": {
+    "aboutEyebrow": "PROFILE",
+    "experienceTitle": "Experience",
+    "experienceEyebrow": "TRACK RECORD",
+    "educationTitle": "Education",
+    "educationEyebrow": "FOUNDATION",
+    "projectsTitle": "Selected Work",
+    "projectsEyebrow": "FOCUS AREAS",
+    "skillsTitle": "Skills",
+    "skillsEyebrow": "TOOLKIT",
+    "contactEyebrow": "SAY HELLO",
+    "formName": "Your name",
+    "formEmail": "Your email",
+    "formMessage": "Message",
+    "formSubmit": "Send message",
+    "formHint": "Opens your email app with the message ready to send.",
+    "errorName": "Please enter your name.",
+    "errorEmail": "Please enter a valid email address.",
+    "errorMessage": "Please enter a message.",
+    "errorNoEmail": "Contact email is not configured yet.",
+    "mailSubjectPrefix": "Portfolio enquiry from",
+    "languageLabel": "Zur deutschen Version wechseln",
+    "navAboutShort": "About",
+    "navProjectsShort": "Projects",
+    "skipLink": "Skip to content",
+    "darkThemeLabel": "Switch to dark theme",
+    "lightThemeLabel": "Switch to light theme"
   },
   "about": {
     "title": "About",
     "paragraphs": [
-      "Software engineer working across Python, FastAPI and TypeScript, with a focus on AI and generative AI applications in production.",
-      "At IBM CIC DE I work on document intelligence, workflow automation, anonymisation and speech processing. I care about the unglamorous parts: clean APIs, reliable data, and interfaces people can actually use."
+      "Software engineer with hands-on experience across Python, FastAPI and TypeScript, focused on AI and generative AI applications in production environments.",
+      "At IBM CIC DE I work across document intelligence, workflow automation, anonymisation and speech processing. My focus is the full path from raw input to usable product: clean APIs, reliable data and interfaces that hold up in real use."
     ],
     "focus": [
       "Document intelligence",
@@ -29,7 +57,7 @@
       "company": "IBM",
       "period": "Mar 2023 — Present",
       "location": "Magdeburg, Germany",
-      "description": "Working on document intelligence, workflow automation, anonymisation and speech processing. Building REST APIs and React/Next.js interfaces with Python and FastAPI, including prompt engineering for LLM-backed features.",
+      "description": "Deliver document-intelligence and workflow-automation capabilities for enterprise use, including anonymisation and speech-processing pipelines. Build REST APIs with Python and FastAPI alongside React/Next.js interfaces, applying prompt engineering to LLM-backed features.",
       "tags": ["Python", "FastAPI", "TypeScript", "React", "Next.js", "Prompt engineering"]
     },
     {
@@ -37,7 +65,7 @@
       "company": "Deloma (Develop Local Market)",
       "period": "Jun 2021 — Feb 2023",
       "location": "Krefeld, Germany",
-      "description": "Developed Java EE applications with JSF, Hibernate and MySQL, including SEPA-XML processing with JAXB. Practised TDD with JUnit and pair programming; thesis work covered OR-Tools and JSprit.",
+      "description": "Built Java EE features with JSF, Hibernate and MySQL, including SEPA-XML processing with JAXB. Drove quality through TDD with JUnit and pair programming; thesis work explored OR-Tools and JSprit for routing optimisation.",
       "tags": ["Java EE", "JSF", "Hibernate", "MySQL", "JUnit", "OR-Tools"]
     },
     {
@@ -45,7 +73,7 @@
       "company": "Ampada GmbH",
       "period": "Nov 2020 — Jan 2021",
       "location": "Germany",
-      "description": "Built back-end services with Java and Spring Boot alongside Angular front ends and MongoDB persistence. Worked in an agile Jira/Bitbucket/Jenkins workflow and mentored two interns.",
+      "description": "Implemented Java and Spring Boot back-end services for Angular front ends with MongoDB persistence, working in an agile Jira, Bitbucket and Jenkins delivery workflow. Mentored two interns.",
       "tags": ["Java", "Spring Boot", "Angular", "MongoDB", "Jenkins"]
     }
   ],
@@ -59,12 +87,12 @@
   "projects": [
     {
       "title": "Document intelligence",
-      "description": "Turning unstructured documents into structured, machine-readable data with Python services and review interfaces.",
+      "description": "Converting unstructured documents into structured, machine-readable data through Python services and review interfaces.",
       "tags": ["Python", "FastAPI", "React"]
     },
     {
       "title": "Workflow automation",
-      "description": "Connecting extraction, validation and downstream systems through dependable REST APIs.",
+      "description": "Connecting extraction, validation and downstream systems with dependable REST APIs.",
       "tags": ["TypeScript", "REST", "Automation"]
     },
     {
@@ -93,11 +121,12 @@
   ],
   "contact": {
     "title": "Contact",
-    "description": "Interested in AI engineering, document intelligence, or clean API design? Let's talk.",
+    "description": "Interested in AI engineering, document intelligence, or clean API design? Send a message and I'll get back to you.",
+    "email": "",
     "socialLinks": {
       "github": "azaharudue",
       "linkedin": "azaharudue"
     },
-    "footer": "Built with React, Vite and TypeScript · Public information only"
+    "footer": "© 2026 Azahar Hossain · Software Engineer, IBM CIC DE"
   }
 }

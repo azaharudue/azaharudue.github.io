@@ -1,10 +1,25 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import App from './App'
 
 describe('Portfolio', () => {
   beforeEach(() => {
     window.localStorage.clear()
+    document.documentElement.dataset.theme = 'light'
+  })
+
+  it('switches to a complete German version and remembers the choice', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /zur deutschen version wechseln/i }))
+    expect(screen.getByRole('heading', { name: 'Erfahrung' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Über mich' })).toBeInTheDocument()
+    expect(window.localStorage.getItem('portfolio_language')).toBe('de')
+    expect(document.documentElement.lang).toBe('de')
+  })
+
+  it('shows technology icons alongside tags', () => {
+    const { container } = render(<App />)
+    expect(container.querySelectorAll('li svg').length).toBeGreaterThan(5)
   })
 
   it('renders primary landmarks and a labelled primary navigation', () => {
@@ -21,6 +36,15 @@ describe('Portfolio', () => {
     for (const name of [/about/i, /experience/i, /education/i, /selected work/i, /skills/i, /contact/i]) {
       expect(screen.getByRole('heading', { name })).toBeInTheDocument()
     }
+  })
+
+  it('switches between light and dark themes and persists the choice', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /switch to dark theme/i }))
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(window.localStorage.getItem('portfolio_theme')).toBe('dark')
+    fireEvent.click(screen.getByRole('button', { name: /switch to light theme/i }))
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 
   it('shows the portrait with a descriptive alt text', () => {

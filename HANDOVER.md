@@ -1,44 +1,44 @@
-# HANDOVER — Portfolio visual overhaul (APPROVED spec implemented)
+# HANDOVER — Portfolio v2 (light/dark, EN/DE, contact form, tech icons)
 
-Date: 2026-11-28 · CWD: `D:\projects\portfolio` · Live: https://azaharudue.github.io/portfolio/
+Date: 2026-11-29 · CWD: `D:\projects\portfolio` · Live: https://azaharudue.github.io/portfolio/
 
-## Status
-The approved redesign is implemented locally and verified. A follow-up adds the user's portrait
-(`src/assets/portrait.jpg`, optimized from their supplied high-resolution photo) to the hero and nav.
+## Current state
+Implemented locally and verified; deploy push is the last step. Approved design docs in
+`docs/superpowers/specs/`. Domain vocabulary in `GLOSSARY.md`.
 
-### Portrait follow-up verification
-- Test added and confirmed RED before implementation; `npm test -- --run` now 4 passed.
-- `npm run build` emits `portfolio/assets/portrait-DeaLTAi1.jpg` (57.8 kB); lint clean; Lighthouse 1.0/1.0/1.0.
-- Playwright 1440x900 and 390x844: no horizontal overflow; both images load (640px natural width).
-Design spec: `docs/superpowers/specs/2026-11-28-portfolio-visual-overhaul-design.md` (explicitly APPROVED).
-Domain vocabulary: `GLOSSARY.md`.
-
-## What changed
-- **Styling pipeline fixed:** `@tailwindcss/vite` added to `vite.config.ts`; `src/index.css` now has valid token colors (no raw HSL triplets), generated utilities, and no `@theme` minify warnings.
-- **Design system:** dark technical direction, Space Grotesk / Manrope / IBM Plex Mono, tokens in `src/index.css`, responsive sections, restrained motion with reduced-motion support.
-- **Page:** sticky labelled nav, skip link, split hero with a document→structured-data pipeline visual, About, Experience timeline, Education, Selected Work, Skills, Contact, footer.
-- **Content:** `src/data/content.json` now holds only verified public LinkedIn data (IBM, Deloma, Ampada, Universität Duisburg-Essen). Per user correction, Deloma is labelled "Working Student · Software Developer" and Ampada "Intern · Back End Developer". `localStorage.portfolio_admin_override` still overrides at runtime.
-- **Quality:** accessible landmarks/headings/focus, `meta description`, `theme-color`, lint ignores build output.
+## Features
+- **Themes:** light and dark, switcher in nav with `localStorage.portfolio_theme` persistence and
+  pre-paint script in `index.html` (no flash). Tokens in `src/index.css`.
+- **Languages:** complete English and German content (`src/data/content.json`, `src/data/content.de.json`),
+  switcher in nav with `localStorage.portfolio_language` persistence and `<html lang>` sync. All UI
+  strings, form labels/errors and mailto subject are localized via `labels`.
+- **Contact form:** name/email/message with inline validation; builds a `mailto:` URL and opens the
+  visitor's mail client. No backend. **Recipient `contact.email` is empty — user must supply it.**
+- **Technology icons:** `react-icons/si` brand icons in all tag pills via `src/lib/techIcons.ts`,
+  with a lucide fallback for non-technology tags.
+- **Content:** polished, professional copy; Deloma = Working Student, Ampada = Intern; only verified
+  public facts. Footer replaced with `© 2026 Azahar Hossain · Software Engineer, IBM CIC DE`
+  (awaiting user confirmation).
+- **Portrait:** `src/assets/portrait.jpg`, shown in hero and nav.
 
 ## Verification evidence (fresh, before push)
 | Check | Result |
 |---|---|
-| `npm test -- --run` | 3 passed, 1 file, exit 0 |
-| `npm run build` | exit 0; `portfolio/assets/index-DyCCKy91.css` + `index-DTzLmqQx.js`; no `@theme` warnings |
-| `npm run lint` | no findings, exit 0 |
-| Playwright 1440x900 / 390x844 | no horizontal overflow; all 6 section headings present |
-| Lighthouse (local preview) | Accessibility 1.0, Best Practices 1.0, SEO 1.0; no failures |
-| Browser console errors | none |
+| `npm test -- --run` | 10 passed, 2 files, exit 0 |
+| `npm run build` | exit 0; built CSS/JS/portrait in `portfolio/`; no warnings |
+| `npm run lint` | exit 0, no findings |
+| Playwright 1440x900 + 390x844, EN/DE, light/dark | no horizontal overflow; 50 tag icons |
+| Lighthouse DE light + DE dark | 1.0 / 1.0 / 1.0, no failures |
+| Browser console | no errors |
 
-## Remaining / out of scope
-- Admin login UI + per-block `onlyme`/`public` audience controls (explicitly excluded from this cycle).
-- Real project URLs were not supplied, so Selected Work cards are intentionally unlinked.
-- `https://azaharudue.github.io/` (root) still serves the raw Vite source entry; the requested URL is `/portfolio/`.
+## Outstanding
+- **User input needed:** recipient email for the form; confirmation of footer text.
+- Admin login + per-block audience UI remains out of scope.
+- Root `https://azaharudue.github.io/` still serves the raw Vite entry; portfolio is at `/portfolio/`.
 
-## Deploy/verify commands
+## Deploy/verify
 ```bash
-git add -A && git commit -m "Redesign portfolio with working Tailwind pipeline" && git push origin main
+git add -A && git commit -m "..." && git push origin main
 gh api repos/azaharudue/azaharudue.github.io/pages --jq '{status,source}'
 curl -s -o /dev/null -w '%{http_code}' https://azaharudue.github.io/portfolio/
-curl -s https://azaharudue.github.io/portfolio/ | grep -E 'id="root"|/portfolio/assets'
 ```

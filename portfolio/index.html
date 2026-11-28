@@ -2,13 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+        var savedLang = localStorage.getItem('portfolio_language');
+        if (savedLang === 'de' || savedLang === 'en') {
+          document.documentElement.lang = savedLang;
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Azahar Hossain — software engineer at IBM CIC DE working on AI applications, document intelligence, workflow automation and speech processing." />
-    <meta name="theme-color" content="#0a0b14" />
+    <meta name="theme-color" content="#f7f7f5" />
     <title>Azahar Hossain — Portfolio</title>
-    <script type="module" crossorigin src="/portfolio/assets/index-D6CE5Lhi.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-C0lRuWta.css">
+    <script type="module" crossorigin src="/portfolio/assets/index-CmJHjXv8.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-psCjpxba.css">
   </head>
   <body>
     <div id="root"></div>
