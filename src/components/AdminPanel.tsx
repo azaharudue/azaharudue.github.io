@@ -20,7 +20,7 @@ function Editor({ value, onChange }: EditorProps) {
         value={value}
         rows={value.length > 120 ? 4 : 2}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1 w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text focus:border-violet focus:outline-none"
+        className="mt-1 w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text focus:border-violet focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
       />
     )
   }
@@ -32,7 +32,7 @@ function Editor({ value, onChange }: EditorProps) {
           value={value.join('\n')}
           rows={3}
           onChange={(event) => onChange(event.target.value.split('\n'))}
-          className="mt-1 w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text focus:border-violet focus:outline-none"
+          className="mt-1 w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text focus:border-violet focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
         />
       )
     }
@@ -77,7 +77,7 @@ function Editor({ value, onChange }: EditorProps) {
               <select
                 value={String(val ?? 'public')}
                 onChange={(event) => onChange({ ...value, [key]: event.target.value })}
-                className="mt-1 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text"
+                className="mt-1 rounded-lg border border-line bg-panel px-3 py-2 text-sm text-text focus:border-violet focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
               >
                 <option value="public">public</option>
                 <option value="onlyme">onlyme</option>
@@ -172,7 +172,7 @@ export function AdminPanel() {
             autoComplete="off"
             value={tokenInput}
             onChange={(event) => setTokenInput(event.target.value)}
-            className="w-full rounded-lg border border-line bg-panel px-4 py-3 text-sm text-text focus:border-violet focus:outline-none"
+            className="w-full rounded-lg border border-line bg-panel px-4 py-3 text-sm text-text focus:border-violet focus-visible:ring-2 focus-visible:ring-lilac focus-visible:ring-offset-2 focus-visible:ring-offset-panel"
           />
           <button type="submit" className="btn-primary px-5 py-3 text-sm">Sign in</button>
         </form>

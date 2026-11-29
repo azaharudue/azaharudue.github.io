@@ -92,18 +92,18 @@ export function SiteHeader({
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
-        <a href="#top" className="flex items-center gap-3 rounded-sm">
-          <img src="/favicon.svg" alt="" className="h-9 w-9 rounded-lg" />
-          <span className="text-sm font-semibold tracking-tight">{name}</span>
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-4">
+        <a href="#top" className="flex min-w-0 items-center gap-3 rounded-sm">
+          <img src="/favicon.svg" alt="" className="h-9 w-9 shrink-0 rounded-lg" />
+          <span className="hidden text-sm font-semibold tracking-tight sm:inline">{name}</span>
           <span className="hidden text-xs text-muted lg:inline">{role} · {company}</span>
         </a>
-        <ul className="flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted sm:gap-5 sm:text-xs">
+        <ul className="flex w-full min-w-0 items-center justify-between gap-0 font-mono text-[11px] uppercase tracking-wider text-muted sm:w-auto sm:justify-end sm:gap-3 sm:text-xs lg:gap-5">
           {navLinks.map((link) => (
             <li key={link.href}>
-              <a href={link.href} className="rounded-sm transition-colors hover:text-lilac">
-                <span className="sm:hidden">{link.short}</span>
-                <span className="hidden sm:inline">{link.label}</span>
+              <a href={link.href} className="inline-flex min-h-9 items-center rounded-sm px-1 transition-colors hover:text-lilac sm:px-2">
+                <span className="lg:hidden">{link.short}</span>
+                <span className="hidden lg:inline">{link.label}</span>
               </a>
             </li>
           ))}
@@ -113,7 +113,7 @@ export function SiteHeader({
               onClick={onLanguageToggle}
               aria-label={languageLabel}
               title={languageLabel}
-              className="rounded-md border border-line px-2 py-1 font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
+              className="inline-flex min-h-9 items-center rounded-md border border-line px-2.5 font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
             >
               {locale === 'en' ? 'DE' : 'EN'}
             </button>
@@ -130,7 +130,7 @@ export function SiteHeader({
 export function SiteFooter({ text }: { text: string }) {
   return (
     <footer className="mt-24 border-t border-line/70 px-5 py-8 sm:px-8">
-      <div className="mx-auto max-w-6xl font-mono text-[11px] text-muted">{text}</div>
+      <div className="mx-auto max-w-6xl font-mono text-xs hyphens-auto text-muted">{text}</div>
     </footer>
   )
 }

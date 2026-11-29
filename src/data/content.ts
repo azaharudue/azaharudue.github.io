@@ -36,6 +36,13 @@ export type Labels = {
   skillsEyebrow: string
   contactEyebrow: string
   capabilitiesEyebrow: string
+  capabilitiesTitle: string
+  flowTitle: string
+  flowEyebrow: string
+  flowInput: string
+  flowProcess: string
+  flowOutput: string
+  flowDelivery: string
   emailLabel: string
   formName: string
   formEmail: string

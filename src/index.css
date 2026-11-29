@@ -7,10 +7,10 @@
   --font-body: 'Manrope', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  --color-ink: #f7f7f5;
+  --color-ink: #f4f5f8;
   --color-panel: #ffffff;
-  --color-panel-2: #f1f2f6;
-  --color-line: #dcdce4;
+  --color-panel-2: #eceff5;
+  --color-line: #c9cad6;
   --color-text: #171821;
   --color-muted: #4c5266;
   --color-violet: #6d28d9;
@@ -22,10 +22,10 @@
 }
 
 [data-theme="dark"] {
-  --color-ink: #0a0b14;
-  --color-panel: #121426;
-  --color-panel-2: #171a31;
-  --color-line: #2b2f4d;
+  --color-ink: #080912;
+  --color-panel: #15182d;
+  --color-panel-2: #1c2039;
+  --color-line: #3a4064;
   --color-text: #ececf6;
   --color-muted: #a3a9c4;
   --color-violet: #8b5cf6;
@@ -57,7 +57,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6.5rem;
   }
 
   body {
@@ -78,6 +78,10 @@
   }
 }
 
+@media (min-width: 640px) {
+  html { scroll-padding-top: 5rem; }
+}
+
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: none; }
@@ -89,8 +93,8 @@
 
 .grid-backdrop {
   background-image:
-    linear-gradient(rgba(23, 24, 33, .055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(23, 24, 33, .055) 1px, transparent 1px);
+    linear-gradient(rgba(23, 24, 33, .075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 24, 33, .075) 1px, transparent 1px);
   background-size: 44px 44px;
   -webkit-mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);
   mask-image: radial-gradient(ellipse at center, #000 15%, transparent 72%);

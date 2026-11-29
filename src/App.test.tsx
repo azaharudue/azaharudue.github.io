@@ -17,6 +17,18 @@ describe('Portfolio', () => {
     expect(document.documentElement.lang).toBe('de')
   })
 
+  it('shows an AI system flow diagram', () => {
+    render(<App />)
+    expect(screen.getByText(/how i work/i)).toBeInTheDocument()
+    expect(screen.getByText(/documents · speech/i)).toBeInTheDocument()
+    expect(screen.getByText(/structured output/i)).toBeInTheDocument()
+  })
+
+  it('shows project concept mockups', () => {
+    const { container } = render(<App />)
+    expect(container.querySelectorAll('[data-testid="project-mockup"]').length).toBe(3)
+  })
+
   it('shows placeholder AI project concepts', () => {
     render(<App />)
     expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument()
@@ -119,5 +131,38 @@ describe('Portfolio', () => {
     expect(screen.getByText(/intern · back end developer/i)).toBeInTheDocument()
     expect(screen.queryByText(/Senior Full-Stack Engineer/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/AI Research Engineer/i)).not.toBeInTheDocument()
+  })
+
+  it('renders capabilities in their own section outside the hero', () => {
+    const { container } = render(<App />)
+    const section = container.querySelector('#capabilities')
+    expect(section).not.toBeNull()
+    expect(container.querySelector('#top #capabilities')).toBeNull()
+    expect(section?.querySelectorAll('article').length).toBe(4)
+    expect(screen.getByRole('heading', { name: 'Capabilities' })).toBeInTheDocument()
+    expect(screen.getByText(/privacy-aware processing/i)).toBeInTheDocument()
+  })
+
+  it('keeps the system flow to four list items with in-step connectors', () => {
+    const { container } = render(<App />)
+    const flow = container.querySelector('#top ol')
+    expect(flow?.querySelectorAll(':scope > li').length).toBe(4)
+    expect(flow?.querySelectorAll(':scope > li > span[aria-hidden="true"]').length).toBe(3)
+  })
+
+  it('shows three decorative mockups without placeholder project links', () => {
+    const { container } = render(<App />)
+    const mockups = container.querySelectorAll('[data-testid="project-mockup"]')
+    expect(mockups.length).toBe(3)
+    expect(Array.from(mockups).every((mockup) => mockup.getAttribute('aria-hidden') === 'true')).toBe(true)
+    expect(screen.queryByText(/view project/i)).not.toBeInTheDocument()
+  })
+
+  it('renders the experience timeline with a marker for every role', () => {
+    const { container } = render(<App />)
+    const timeline = container.querySelector('#experience ol')
+    expect(timeline?.querySelectorAll(':scope > li').length).toBe(3)
+    expect(timeline?.querySelectorAll('article').length).toBe(3)
+    expect(timeline?.textContent).toContain('Mar 2023 — Present')
   })
 })

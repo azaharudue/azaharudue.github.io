@@ -4,7 +4,7 @@ import { filterPublicContent, isAdminRoute } from '@/lib/admin'
 import { AdminPanel } from '@/components/AdminPanel'
 import { SkipLink, SiteHeader, SiteFooter } from '@/components/SiteChrome'
 import { Hero } from '@/components/Hero'
-import { About, Experience, Education, Certifications, Projects, ProjectShowcase, Skills, Contact } from '@/components/Sections'
+import { About, Capabilities, Experience, Education, Certifications, Projects, ProjectShowcase, Skills, Contact } from '@/components/Sections'
 
 const LANGUAGE_KEY = 'portfolio_language'
 
@@ -59,8 +59,9 @@ export default function App() {
         onLanguageToggle={toggleLanguage}
       />
       <main id="main" tabIndex={-1}>
-        {content.hero.name && <Hero content={content.hero} capabilities={content.capabilities} labels={labels} />}
+        {content.hero.name && <Hero content={content.hero} labels={labels} />}
         {content.about.title && <About content={content.about} labels={labels} />}
+        {content.capabilities.length > 0 && <Capabilities items={content.capabilities} labels={labels} />}
         {content.experience.length > 0 && <Experience items={content.experience} labels={labels} />}
         {content.education.length > 0 && <Education items={content.education} labels={labels} />}
         {content.certifications.length > 0 && <Certifications items={content.certifications} labels={labels} />}

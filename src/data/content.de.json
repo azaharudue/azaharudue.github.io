@@ -93,7 +93,14 @@
     "projectsShowcaseTitle": "Projekte",
     "projectsShowcaseEyebrow": "IDEEN & EXPERIMENTE",
     "projectStatusConcept": "Konzept",
-    "viewProjectLabel": "Projekt ansehen"
+    "viewProjectLabel": "Projekt ansehen",
+    "flowTitle": "Arbeitsweise",
+    "flowEyebrow": "SYSTEMABLAUF",
+    "flowInput": "Dokumente · Sprache",
+    "flowProcess": "LLM + Agenten",
+    "flowOutput": "Strukturierte Daten",
+    "flowDelivery": "API · Oberfläche",
+    "capabilitiesTitle": "Fähigkeiten"
   },
   "about": {
     "title": "Über mich",
