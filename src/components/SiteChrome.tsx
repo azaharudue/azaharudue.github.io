@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { Globe, Moon, Sun } from 'lucide-react'
 import type { Locale } from '@/data/content'
 
 type Theme = 'light' | 'dark'
@@ -33,7 +33,7 @@ function ThemeToggle({ darkLabel, lightLabel }: ThemeToggleProps) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid h-9 w-9 place-items-center rounded-lg border border-line text-muted transition-colors hover:text-violet"
+      className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-panel-2 hover:text-lilac"
     >
       {theme === 'light'
         ? <Moon aria-hidden="true" size={16} />
@@ -91,37 +91,43 @@ export function SiteHeader({
   ]
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/85 backdrop-blur-md">
-      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-4">
+    <header className="sticky top-0 z-50 border-b border-line/70 bg-ink/80 backdrop-blur-xl">
+      <nav aria-label="Primary" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 sm:flex-nowrap sm:px-8 sm:py-4">
         <a href="#top" className="flex min-w-0 items-center gap-3 rounded-sm">
-          <img src="/favicon.svg" alt="" className="h-9 w-9 shrink-0 rounded-lg" />
-          <span className="hidden text-sm font-semibold tracking-tight sm:inline">{name}</span>
-          <span className="hidden text-xs text-muted lg:inline">{role} · {company}</span>
+          <img src="/favicon.svg" alt="" className="h-10 w-10 shrink-0 rounded-xl" />
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate font-display text-sm font-semibold tracking-tight text-text">{name}</span>
+            <span className="hidden truncate text-[11px] text-muted sm:block">{role} · {company}</span>
+          </span>
         </a>
-        <ul className="flex w-full min-w-0 items-center justify-between gap-0 font-mono text-[11px] uppercase tracking-wider text-muted sm:w-auto sm:justify-end sm:gap-3 sm:text-xs lg:gap-5">
+
+        <div className="order-3 flex w-full min-w-0 items-center gap-1 overflow-x-auto pb-1 sm:order-none sm:w-auto sm:gap-5 sm:overflow-visible sm:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {navLinks.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} className="inline-flex min-h-9 items-center rounded-sm px-1 transition-colors hover:text-lilac sm:px-2">
-                <span className="lg:hidden">{link.short}</span>
-                <span className="hidden lg:inline">{link.label}</span>
-              </a>
-            </li>
-          ))}
-          <li>
-            <button
-              type="button"
-              onClick={onLanguageToggle}
-              aria-label={languageLabel}
-              title={languageLabel}
-              className="inline-flex min-h-9 items-center rounded-md border border-line px-2.5 font-semibold text-text transition-colors hover:border-lilac hover:text-lilac"
+            <a
+              key={link.href}
+              href={link.href}
+              className="group relative inline-flex min-h-10 shrink-0 items-center whitespace-nowrap px-1.5 text-[11px] font-medium uppercase tracking-[.06em] text-muted transition-colors hover:text-lilac sm:px-0 sm:text-xs sm:tracking-[.1em] after:absolute after:bottom-1 after:left-1.5 after:h-px after:w-0 after:bg-lilac after:transition-all after:duration-200 sm:after:left-0 group-hover:after:w-[calc(100%-0.75rem)] sm:group-hover:after:w-full"
             >
-              {locale === 'en' ? 'DE' : 'EN'}
-            </button>
-          </li>
-          <li>
-            <ThemeToggle darkLabel={darkThemeLabel} lightLabel={lightThemeLabel} />
-          </li>
-        </ul>
+              <span className="lg:hidden">{link.short}</span>
+              <span className="hidden lg:inline">{link.label}</span>
+            </a>
+          ))}
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-panel/60 p-1">
+          <button
+            type="button"
+            onClick={onLanguageToggle}
+            aria-label={languageLabel}
+            title={languageLabel}
+            className="inline-flex h-9 min-w-10 items-center justify-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-text transition-colors hover:bg-panel-2 hover:text-lilac"
+          >
+            <Globe aria-hidden={true} size={14} />
+            {locale === 'en' ? 'DE' : 'EN'}
+          </button>
+          <span aria-hidden="true" className="h-5 w-px bg-line" />
+          <ThemeToggle darkLabel={darkThemeLabel} lightLabel={lightThemeLabel} />
+        </div>
       </nav>
     </header>
   )
