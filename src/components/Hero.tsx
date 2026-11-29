@@ -9,11 +9,16 @@ export function Hero({ content, labels }: { content: HeroContent; labels: Labels
       <div className="relative mx-auto grid max-w-6xl min-w-0 items-center gap-14 px-5 pb-20 pt-20 sm:px-8 xl:grid-cols-[1fr_1.1fr] xl:pb-28 xl:pt-28">
         <div className="reveal min-w-0">
           <div className="mb-6 flex items-center gap-4">
-            <img
-              src={portrait}
-              alt={`Portrait of ${content.name}`}
-              className="h-16 w-16 shrink-0 rounded-2xl border border-violet/50 object-cover shadow-glow sm:h-20 sm:w-20"
-            />
+            <div className="relative shrink-0">
+              <div aria-hidden="true" className="absolute -inset-1 rounded-[1.15rem] bg-gradient-to-br from-violet to-cyan opacity-50 blur-[6px]" />
+              <div className="relative rounded-2xl border-2 border-violet/50 bg-panel p-1 shadow-glow">
+                <img
+                  src={portrait}
+                  alt={`Portrait of ${content.name}`}
+                  className="h-16 w-16 rounded-xl object-cover sm:h-20 sm:w-20"
+                />
+              </div>
+            </div>
             <p className="min-w-0 hyphens-auto break-words font-mono text-xs uppercase tracking-[.12em] text-lilac sm:tracking-[.2em]">
               {content.eyebrow}
             </p>
