@@ -1,0 +1,7 @@
+{
+  "updated": null,
+  "week": { "views": 0, "watch_hours": 0, "net_subscribers": 0 },
+  "goal": { "watch_hours_target": 4000, "subscribers_target": 500, "watch_hours": 0, "subscribers": 0 },
+  "pipeline": { "Idea": 0, "Script draft": 0, "Approved": 0, "Scheduled": 0, "Published": 0 },
+  "upcoming": []
+}

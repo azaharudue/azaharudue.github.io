@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Germany Decoded - Dashboard</title>
+<style>
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e1630;color:#fff;line-height:1.5}
+  main{max-width:860px;margin:0 auto;padding:40px 20px}
+  h1{margin:0 0 4px}h2{margin:32px 0 12px;font-size:1.1rem;color:#ffce00}
+  .sub{opacity:.8;margin:0 0 24px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .card{background:#18224a;border-radius:10px;padding:16px}
+  .num{font-size:2rem;font-weight:700}.lbl{opacity:.75;font-size:.9rem}
+  .track{background:#0a1022;border-radius:8px;height:14px;overflow:hidden;margin-top:8px}
+  .fill{height:100%;background:#ffce00}
+  table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #26336a}
+  a{color:#ffce00}footer{margin-top:40px;font-size:.85rem;opacity:.7}
+</style>
+</head>
+<body>
+<main>
+  <h1>Germany Decoded</h1>
+  <p class="sub" id="updated">Loading…</p>
+  <h2>Last 7 days</h2>
+  <div class="grid" id="week"></div>
+  <h2>Progress to monetisation</h2>
+  <div class="grid" id="goal"></div>
+  <h2>Video pipeline</h2>
+  <div class="grid" id="pipeline"></div>
+  <h2>Upcoming</h2>
+  <table id="upcoming"><thead><tr><th>ID</th><th>Title</th><th>Status</th><th>Publish</th></tr></thead><tbody></tbody></table>
+  <footer><a href="/germany-decoded/">Germany Decoded</a> &middot; numbers are updated automatically once a week.</footer>
+</main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const card=(n,l)=>`<div class="card"><div class="num">${esc(n)}</div><div class="lbl">${esc(l)}</div></div>`;
+const bar=(v,t,l)=>`<div class="card"><div class="lbl">${esc(l)}</div><div class="num">${esc(v)} / ${esc(t)}</div><div class="track"><div class="fill" style="width:${Math.min(100,t?v/t*100:0)}%"></div></div></div>`;
+fetch('dashboard-data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{
+  document.getElementById('updated').textContent=d.updated?'Updated '+d.updated:'No data yet';
+  document.getElementById('week').innerHTML=card(d.week.views,'Views')+card(d.week.watch_hours,'Watch hours')+card(d.week.net_subscribers,'Net subscribers');
+  document.getElementById('goal').innerHTML=bar(d.goal.watch_hours,d.goal.watch_hours_target,'Watch hours')+bar(d.goal.subscribers,d.goal.subscribers_target,'Subscribers');
+  document.getElementById('pipeline').innerHTML=Object.entries(d.pipeline).map(([k,v])=>card(v,k)).join('');
+  document.querySelector('#upcoming tbody').innerHTML=(d.upcoming||[]).map(u=>`<tr><td>${esc(u.id)}</td><td>${esc(u.title)}</td><td>${esc(u.status)}</td><td>${esc(u.publish_at||'')}</td></tr>`).join('')||'<tr><td colspan="4">Nothing scheduled yet.</td></tr>';
+}).catch(()=>{document.getElementById('updated').textContent='Could not load data.'});
+</script>
+</body>
+</html>
