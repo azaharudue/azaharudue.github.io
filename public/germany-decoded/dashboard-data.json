@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-28",
   "week": {
     "views": 0,
     "watch_hours": 0,
@@ -13,7 +13,7 @@
   },
   "pipeline": {
     "Idea": 7,
-    "Script draft": 2,
+    "Script draft": 0,
     "Approved": 0,
     "Scheduled": 0,
     "Published": 0
